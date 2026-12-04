@@ -1,0 +1,26 @@
+{
+  "properties": {
+    "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL": {
+      "status": "VALID",
+      "why": []
+    },
+    "DELEGATION_SCOPE_ATTENUATION": {
+      "status": "VALID",
+      "why": []
+    },
+    "LIFECYCLE_MODEL": {
+      "status": "VALID",
+      "why": []
+    },
+    "TEMPORAL_TRACE_PROPERTIES": {
+      "status": "VALID",
+      "why": []
+    },
+    "Z3_ENCODING_FAITHFUL": {
+      "status": "VALID",
+      "why": []
+    }
+  },
+  "status": "VALID",
+  "why": ""
+}

@@ -1,0 +1,65 @@
+{
+ "schema": "cain.counterexample.corpus.v1",
+ "generated": "2026-10-04",
+ "note": "Only real findings from building E8; synthetic entries are marked historical_event=false.",
+ "entries": [
+  {
+   "id": "E8-F1",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "cain_governance_compiler.ir_leq (pre-commit)",
+   "exploit_pattern": "optimized narrowing reported as AUTHORITY_EXPANSION/UNSAFE_CHANGE (false positive; fails safe but misleads review)",
+   "root_cause": "diff compared optimized IRs; the optimizer drops fabric-implied conditions; leq demanded syntactic presence",
+   "remediation": "ir_leq accepts a missing condition only if an OPT_RULES rule proves it implied by the resource",
+   "regression": "tests/test_governance_compiler.py::test_regression_optimized_narrowing_is_not_reported_as_widening",
+   "proof_status": "PROPERTY_TESTED",
+   "found_by": "test_adding_restrictions_never_widens_random (seeded)"
+  },
+  {
+   "id": "E8-F2",
+   "class": "CompilerFailure",
+   "historical_event": true,
+   "affected": "verify_package (pre-commit)",
+   "exploit_pattern": "issuance latency ~1.2 s per package verify (equivalence corpus re-run)",
+   "root_cause": "verification recompiled from scratch",
+   "remediation": "recompile memo keyed by COMPILER_VERSION + full source digest; value is a digest the package must match",
+   "regression": "tests/test_governance_compiler.py::test_recompile_cache_is_keyed_by_full_source",
+   "proof_status": "MEASURED",
+   "found_by": "benchmark"
+  },
+  {
+   "id": "E8-F3",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "optimizer design",
+   "exploit_pattern": "removing all redundant conditions changes the fabric risk score (+10) and the high-risk rule",
+   "root_cause": "risk_score() counts conditions",
+   "remediation": "keep the last condition",
+   "regression": "tests/test_governance_compiler.py::test_last_condition_is_kept_so_risk_does_not_change",
+   "proof_status": "PROPERTY_TESTED",
+   "found_by": "design review against risk_score()"
+  },
+  {
+   "id": "E8-S1",
+   "class": "Counterexample",
+   "historical_event": false,
+   "affected": "synthetic optimizer rule",
+   "exploit_pattern": "treat source_type_in == all SOURCE_TYPES as redundant",
+   "root_cause": "validate_request accepts any source_type string",
+   "remediation": "differential check rejects; rule never shipped",
+   "regression": "tests/test_governance_compiler.py::test_unsound_optimization_rule_is_rejected",
+   "proof_status": "PROPERTY_TESTED"
+  },
+  {
+   "id": "E12-F3",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "compile_source (cc39e00..)",
+   "exploit_pattern": "an exec policy with no conditions and no pin compiled, verified, published and activated, but every issue failed RISK_LIMIT (fails closed, not a security bypass)",
+   "root_cause": "the compiler checked max_risk_score but not validate_body's high/critical class rules",
+   "remediation": "compile_source mirrors validate_body: high needs a pin or a condition; critical needs a pin, max_uses 1, ttl <= 300 s. Accepted packages are byte-identical (compiler version unchanged)",
+   "regression": "tests/test_governance_compiler.py::test_regression_e12_f3_unissuable_high_risk_policy_is_a_compile_error, ::test_every_compiled_random_policy_can_issue",
+   "found_by": "session -78 (E12 conformance) -- independent review"
+  }
+ ]
+}

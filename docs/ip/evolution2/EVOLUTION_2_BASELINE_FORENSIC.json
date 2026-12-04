@@ -1,0 +1,75 @@
+{
+ "schema": "cain.evolution2.baseline.v1",
+ "date": "2026-10-04",
+ "baseline_commits": {
+  "evolution1_code": "57611d6",
+  "evolution1_bundle": "04b4e23",
+  "evolution2_wip": "f7a85a2"
+ },
+ "adopted_uncommitted_e2_files": [
+  "tests/test_contract_evolution2.py",
+  "tests/test_contracts_api.py",
+  "tests/test_sdk_contracts.py",
+  "sdk/python/src/cainstudio/contracts.py",
+  "scripts/contract_attack_engine.py",
+  "platform-gateway/cain_governance_contract.py",
+  "platform-gateway/cain_contract_keys.py",
+  "scripts/contract_verify_offline.py",
+  "sdk/python/src/cainstudio/client.py"
+ ],
+ "other_sessions_files": "left untouched (cain/substrate/*, cain45/l5/cognitive_evidence.py, untracked platform-gateway/cain_*.py, site JSON, CHANGELOG.md, ...)",
+ "live_before": {
+  "blue_8088_restart": "2026-10-04T02:18:31Z",
+  "green_8098_restart": "2026-10-04T02:19:10Z",
+  "contracts_routes_live": false
+ },
+ "reverified": {
+  "tests": "1233 passed / 0 failed (5 contract files)",
+  "attack_engine": {
+   "iterations": 1500,
+   "seed": 7,
+   "classes": 23,
+   "findings": 0
+  }
+ },
+ "defects": [
+  {
+   "id": "E2-F1",
+   "severity": "HIGH",
+   "area": "API availability",
+   "summary": "async handlers ran blocking SQLite/Ed25519/subprocess work on the event loop",
+   "status": "FIXED",
+   "test": "test_slow_invocation_does_not_block_the_event_loop"
+  },
+  {
+   "id": "E2-F2",
+   "severity": "MEDIUM",
+   "area": "evidence integrity",
+   "summary": "E8 refusal reasons read from evidence[-1] (another invocation's under concurrency)",
+   "status": "FIXED",
+   "test": "test_e8_refusal_reasons_are_this_actions_own"
+  },
+  {
+   "id": "E2-F3",
+   "severity": "MEDIUM",
+   "area": "distributed correctness",
+   "summary": "out-of-order E8 commit refused TOKEN_SEQUENCE_REPLAY after the use was spent (1/120 at 8 threads; blue/green share the registry)",
+   "status": "FIXED",
+   "tests": [
+    "test_out_of_order_e8_commit_does_not_burn_a_legitimate_use",
+    "test_sequence_retry_never_masks_a_real_refusal",
+    "test_blue_green_processes_share_use_bound_and_e8_registry"
+   ]
+  }
+ ],
+ "limitations": [
+  "quorum module tested in-process only; not deployed",
+  "E8 boundary is per-tenant; kernel in-memory evidence list unbounded (pre-existing)",
+  "contract trust root is an online key on the gateway host",
+  "signing times self-asserted (SCITT inclusion is the external time)",
+  "revocation absence not provable offline",
+  "4 of 20 Frontier products integrated (owner directive)",
+  "SDK contracts module not released (0.5.0 published)",
+  "publisher countersignature blocked by other sessions' uncommitted *.py in the main tree"
+ ]
+}

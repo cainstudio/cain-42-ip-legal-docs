@@ -1,0 +1,52 @@
+{
+  "chain_ms": {
+    "mean": 1070.86,
+    "p50": 479.1,
+    "p95": 3715.38,
+    "p99": 7676.22
+  },
+  "chains_run": 1368,
+  "counterexamples": [],
+  "fabric_verdict_distribution": {
+    "ALLOW:OK": 584,
+    "DENY:AUTHORITY_REVOKED": 187,
+    "DENY:AUTHORITY_UNAVAILABLE": 121,
+    "DENY:CONDITION_ARGV0_IN": 226,
+    "DENY:MALFORMED_REQUEST": 158,
+    "DENY:MODEL_SUBSTITUTION": 91,
+    "DENY:NOT_YET_VALID": 146,
+    "DENY:POP_INVALID": 86,
+    "DENY:POP_REPLAY": 10,
+    "DENY:POP_STALE": 94,
+    "DENY:RESOURCE_OUTSIDE_CONTRACT": 39,
+    "DENY:STALE_EPOCH": 149,
+    "DENY:STATE_EXPIRED": 152,
+    "DENY:STATE_REVOKED": 213,
+    "REFUSED:NOT_FOUND": 136
+  },
+  "grants_authority": false,
+  "intelligence": [],
+  "invocations_judged": 2392,
+  "label": "SIMULATED (real fabric code on scratch harnesses)",
+  "pair_chains": 968,
+  "random_chains": 400,
+  "raw_findings": [],
+  "schema": "cain.e13.campaign/1",
+  "seed": 13,
+  "step_category_coverage": {
+    "chaos": 527,
+    "contract": 147,
+    "delegation": 90,
+    "execution": 2392,
+    "identity": 135,
+    "policy": 270,
+    "protocol": 403,
+    "race": 133,
+    "replay": 276,
+    "revocation": 413,
+    "runtime": 131,
+    "tenant": 143,
+    "time": 410
+  },
+  "wall_s": 1465.7
+}

@@ -1,0 +1,28 @@
+{
+  "conclusion": "a lone pack cannot detect a full-host rewrite; a customer-held witness that saw earlier history does (FORK)",
+  "customer_witness": {
+    "detail": "FORK: same tree size, different root",
+    "reason": "FORK",
+    "status": "REFUSED"
+  },
+  "e11_audit_failures": [
+    "FORK: witness customer-witness-demo holds another root at the same size"
+  ],
+  "e11_audit_with_witness_statuses": [
+    "FAILED",
+    "NOT_INDEPENDENTLY_ATTESTED",
+    "NOT_VERIFIED_EVENT_TRUTH",
+    "TRUST_ROOT_EXTERNALLY_PINNED",
+    "VERIFIED_CONTRACT_INTEGRITY",
+    "VERIFIED_GOVERNANCE_HISTORY",
+    "VERIFIED_INTEGRITY",
+    "VERIFIED_SIGNATURES",
+    "VERIFIED_TENANT_BINDING"
+  ],
+  "lone_auditor_pack_verify_ok": true,
+  "observations": {
+    "period1": "ACCEPTED",
+    "period2_after_key_rotation": "ACCEPTED"
+  },
+  "scenario": "attacker with every key on the operator host rebuilds the log (same size, altered content), re-signs it with the real notary key and publishes a witnessed checkpoint with the real key"
+}

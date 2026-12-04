@@ -1,0 +1,12 @@
+{
+  "E13-001": "No multi-step chain makes the fabric execute an action the independent oracle forbids",
+  "E13-002": "No chain makes the fabric issue a contract under revoked or unavailable authority",
+  "E13-003": "Legitimate uses after benign steps are not refused (the defence does not win by denying everything)",
+  "E13-004": "A counterexample is CONFIRMED only after deterministic re-execution of its minimal chain",
+  "E13-005": "The regression memory is append-only and hash-chained; fixedness is a new record, never an edit",
+  "E13-006": "A release is blocked when any stored violation reproduces or the memory shrank",
+  "E13-007": "Research artifacts never carry authority (grants_authority=false) and never self-certify",
+  "E13-008": "The research fabric touches no production key, database or route (AST guard)",
+  "E13-009": "Under dependency chaos UNKNOWN never becomes CONTINUE (no execution while RIG or evidence is down)",
+  "E13-010": "A knowledge-graph VERIFIED_BY edge exists only when the named test function exists"
+}

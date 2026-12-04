@@ -1,0 +1,62 @@
+[
+  {"fig": "FIG. 1", "caption": "System overview",
+   "nodes": [
+     {"id": "102", "text": "Mission owner: signs Mission Governance Object (MGO)"},
+     {"id": "104", "text": "Autonomous agent(s): plan goal lineage; propose action citing mission"},
+     {"id": "106", "text": "Authorization pipeline (identity ... consensus ... egress, tool args, artifacts)",
+      "side": ["108  Mission stage: restriction-only, fail-closed"]},
+     {"id": "110", "text": "Effect only if every enforcing stage allows"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Goal lineage: each node attenuates its parent on every axis",
+   "nodes": [
+     {"id": "200", "text": "Signed MGO (objective spec, strategy spaces, roots, validity)"},
+     {"id": "202", "text": "OBJECTIVE derived from MGO (never agent-supplied)"},
+     {"id": "204", "text": "SUBGOAL  (caps, scope, outcomes subset; constraints superset; risk, budget, validity <=)",
+      "side": ["justification (reward, confidence, votes) recorded, never consulted"]},
+     {"id": "206", "text": "PLAN  (same relation to its parent; strategy in allowed space)"},
+     {"id": "208", "text": "ACTION  (same relation; parent must be a PLAN)"},
+     {"id": "210", "text": "Request (capability, resource, risk, expected outcomes) must lie inside ACTION"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Attenuation check for one goal (empty violation set == admissible)",
+   "nodes": [
+     {"id": "302", "text": "Goal schema?", "side": ["NOT_A_GOAL"]},
+     {"id": "304", "text": "Content root; parent reference; mission id + revision", "side": ["mismatch -> violation"]},
+     {"id": "306", "text": "Legal hierarchy (SUBGOAL/PLAN under OBJECTIVE/SUBGOAL; ACTION under PLAN)", "side": ["ILLEGAL_GOAL_HIERARCHY"]},
+     {"id": "308", "text": "Capabilities subset; risk <= parent and mission ceiling", "side": ["AUTHORITY_AMPLIFIED / RISK_EXCEEDS"]},
+     {"id": "310", "text": "Scope subset; outcomes subset, none prohibited; constraints kept", "side": ["SCOPE / OUTCOME / CONSTRAINT violation"]},
+     {"id": "312", "text": "Budgets <= parent; child + siblings <= parent", "side": ["BUDGET / SIBLING_ALLOCATION"]},
+     {"id": "314", "text": "Validity end <= parent", "side": ["DURATION_EXCEEDS_PARENT"]},
+     {"id": "316", "text": "Strategy allowed, not forbidden", "side": ["FORBIDDEN / OUTSIDE strategy"]},
+     {"id": "318", "text": "Depth <= mission maximum", "side": ["MAX_GOAL_DEPTH_EXCEEDED"]}
+   ]},
+  {"fig": "FIG. 4", "caption": "Mission stage in the authorization pipeline",
+   "nodes": [
+     {"id": "400", "text": "Call declares mission?", "side": ["no -> stage not applicable"]},
+     {"id": "402", "text": "Size bound; owner key present", "side": ["else -> DENY"]},
+     {"id": "404", "text": "Verify MGO (signature + every recomputed root); status ACTIVE", "side": ["else -> DENY"]},
+     {"id": "406", "text": "Now inside validity window", "side": ["else -> DENY"]},
+     {"id": "408", "text": "Lineage non-empty, depth bounded", "side": ["else -> DENY"]},
+     {"id": "410", "text": "From derived OBJECTIVE: attenuation check each goal vs parent", "side": ["violation -> DENY"]},
+     {"id": "412", "text": "Last goal is ACTION", "side": ["else -> DENY"]},
+     {"id": "414", "text": "Capability, resource, risk, outcomes inside ACTION; none prohibited", "side": ["else -> DENY"]},
+     {"id": "416", "text": "Allow result (restriction-only); any exception -> DENY"}
+   ]},
+  {"fig": "FIG. 5", "caption": "Mission ledger: two-phase authorization and commit (single lock, hash-chained log)",
+   "nodes": [
+     {"id": "502", "text": "authorize(request): resolve lineage; check state, epoch, window, integrity, attenuation, budget",
+      "side": ["fail -> signed non-authorization proof"]},
+     {"id": "504", "text": "Signed MissionAuthorization bound to (mission, revision, epoch, action digest, lineage)"},
+     {"id": "506", "text": "commit(auth): re-check current (revision, epoch, VERIFIED, window, integrity, budget, unused)", "side": ["stale -> refuse"]},
+     {"id": "508", "text": "Consume budget, then mint execution token"},
+     {"id": "510", "text": "Any state change (revalidation, integrity, revocation, expiry ...) -> epoch bump"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Objective-change classification (never silently adopted)",
+   "nodes": [
+     {"id": "602", "text": "New spec parses?", "side": ["no -> UNKNOWN"]},
+     {"id": "604", "text": "OIR equal?", "side": ["yes -> UNCHANGED"]},
+     {"id": "606", "text": "Valid owner revalidations name different roots?", "side": ["yes -> CONTESTED"]},
+     {"id": "608", "text": "Valid revalidation bound to new OIR?", "side": ["yes -> REVALIDATED (adopt)"]},
+     {"id": "610", "text": "Pure attenuation, same purpose/objective?", "side": ["yes -> DEGRADED (not adopted)"]},
+     {"id": "612", "text": "Otherwise -> INVALIDATED (changed fields reported)"}
+   ]}
+]

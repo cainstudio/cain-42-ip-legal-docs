@@ -1,0 +1,54 @@
+[
+  {"fig": "FIG. 1", "caption": "System overview",
+   "nodes": [
+     {"id": "102", "text": "Governance replicas (genesis keys, threshold): kernel-governance state + quorum certificates"},
+     {"id": "104", "text": "Authorizer: governance decision -> quorum-signed ExecutionAuthorization"},
+     {"id": "106", "text": "Executor: verify, attenuate, compile, attach, check loaded hash, run, receipt",
+      "side": ["108  Kernel enforcement point (system-call boundary; hashable program)"]},
+     {"id": "110", "text": "Verifier: quorum, hash bindings, receipt chain, observation root (no implementation needed)"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Quorum-certified activation of a kernel policy",
+   "nodes": [
+     {"id": "202", "text": "Activation body: tenant, previous root, next epoch, policy hash, program hash, compiler version"},
+     {"id": "204", "text": "Replicas validate and sign (>= threshold distinct genesis signers)"},
+     {"id": "206", "text": "Node checks QC, tenant, epoch == current + 1, previous root == own root", "side": ["fail -> rejected, state unchanged"]},
+     {"id": "208", "text": "Node recompiles policy itself; hashes must equal certified hashes", "side": ["mismatch -> rejected"]},
+     {"id": "210", "text": "Atomic swap: active policy, epoch, history (root changes)"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Issuing an ExecutionAuthorization",
+   "nodes": [
+     {"id": "302", "text": "Body: lease + digest, epoch, governance root, policy + program hash, workload binary hash, code hash, write scope, nonce, window <= lease"},
+     {"id": "304", "text": "Quorum of governance replicas signs the body"},
+     {"id": "306", "text": "The only path to governed execution (policy, program, observation, receipt never accepted instead)"}
+   ]},
+  {"fig": "FIG. 4", "caption": "Verifying an ExecutionAuthorization against CURRENT state (any fault = DENY)",
+   "nodes": [
+     {"id": "402", "text": "Schema; quorum valid; decision ALLOW", "side": ["DENY"]},
+     {"id": "404", "text": "Tenant; lease digest; epoch == current", "side": ["DENY"]},
+     {"id": "406", "text": "Policy + program hash == active; governance root == current", "side": ["later revocation -> DENY"]},
+     {"id": "408", "text": "Not revoked / quarantined; identity matches", "side": ["DENY"]},
+     {"id": "410", "text": "Nonce unused; inside windows; not outliving lease", "side": ["DENY"]},
+     {"id": "412", "text": "Process scope; binary hash; code hash", "side": ["PROCESS_SUBSTITUTED / CODE_MUTATED"]},
+     {"id": "414", "text": "Write scope within policy; lease resource within scope", "side": ["SCOPE_AMPLIFIED / OUT_OF_SCOPE"]}
+   ]},
+  {"fig": "FIG. 5", "caption": "Governed execution under the attenuated kernel program",
+   "nodes": [
+     {"id": "502", "text": "Host supported and policy active?", "side": ["no -> signed DENY receipt, nothing spawned"]},
+     {"id": "504", "text": "Install workload binary; hash it"},
+     {"id": "506", "text": "Verify authorization (FIG. 4)", "side": ["fail -> DENY receipt, nothing spawned"]},
+     {"id": "508", "text": "Attenuate active policy to authorized write scope; compile"},
+     {"id": "510", "text": "Attach program at system-call boundary"},
+     {"id": "512", "text": "Hash of LOADED program == compiled hash?", "side": ["no -> LOADED_PROGRAM_MISMATCH, nothing spawned"]},
+     {"id": "514", "text": "Consume nonce (before execution)"},
+     {"id": "516", "text": "Run exact code; enforcement lost -> workload killed"},
+     {"id": "518", "text": "Drain kernel events + telemetry (denials, lost-event counts)"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Receipts, observation roots and replica consistency",
+   "nodes": [
+     {"id": "602", "text": "Normalize kernel events -> observations -> Merkle observation root"},
+     {"id": "604", "text": "Signed EnforcementReceipt: authorization, active / enforced / loaded program hashes, result, observation root, loss"},
+     {"id": "606", "text": "Receipt hash chain (seq, previous receipt digest): deletion / reordering detectable"},
+     {"id": "608", "text": "Signed replica reports (epoch, root, receipt head)", "side": ["two roots -> equivocator excluded", "forged -> rejected"]},
+     {"id": "610", "text": "Exactly one root with >= threshold -> AGREED, else NO_QUORUM (never authorization)"}
+   ]}
+]

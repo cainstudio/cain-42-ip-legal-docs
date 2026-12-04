@@ -1,0 +1,47 @@
+{
+ "effect_lab": {
+  "cases": 100000,
+  "duplicates": 0,
+  "false_finalizations": 0,
+  "reproduce": "python3 -c \"from cain.ironclad.lab import run_effect_lab; print(run_effect_lab(100000))\"",
+  "violations": 0
+ },
+ "generated_at": 1791438375.2721863,
+ "harness": {
+  "counts": {
+   "distributed_chain_ok": true,
+   "distributed_events": 100,
+   "distributed_problems": [],
+   "distributed_real": true,
+   "mutations_killed": 53,
+   "mutations_total": 53,
+   "properties_passed": 97,
+   "properties_total": 97
+  },
+  "passed": true
+ },
+ "ip": {
+  "base": 2587900,
+  "range": [
+   1105900,
+   4756250
+  ]
+ },
+ "limitations": [
+  "same-project tests, not third-party assurance",
+  "physical systems are SIMULATED; no hardware",
+  "no financial settlement integration; no customers/patents",
+  "internal analytical estimate; not an appraisal"
+ ],
+ "live_path": {
+  "effect_stages": [
+   "effect_contract",
+   "effect_verification"
+  ],
+  "ledger_chain_valid": true,
+  "pipeline_passed": true,
+  "pipeline_probes_verified": 48
+ },
+ "schema": "CAIN42/PROJECT-IRONCLAD-EVIDENCE/v1",
+ "scope": "Prompt 13 causal effect assurance: authority bound to the exact durable effect"
+}

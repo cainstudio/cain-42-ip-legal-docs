@@ -1,0 +1,156 @@
+{
+  "by_size": {
+    "100": {
+      "auditor_pack_receipts_build_ms": 76.7,
+      "auditor_pack_verify": {
+        "mean_ms": 44.968,
+        "n": 3,
+        "p50_ms": 37.58,
+        "p95_ms": 65.232,
+        "p99_ms": 65.232,
+        "per_s": 22.2
+      },
+      "checkpoint_publish": {
+        "mean_ms": 1.925,
+        "n": 20,
+        "p50_ms": 1.765,
+        "p95_ms": 2.481,
+        "p99_ms": 3.551,
+        "per_s": 519.4
+      },
+      "concurrent_auditors_4": {
+        "each": {
+          "mean_ms": 247.87,
+          "n": 4,
+          "p50_ms": 271.036,
+          "p95_ms": 273.921,
+          "p99_ms": 273.921,
+          "per_s": 4.0
+        },
+        "errors": [],
+        "wall_ms": 292.1
+      },
+      "dataset": {
+        "pack_bytes": 191359,
+        "statements": 100,
+        "witness_export_bytes": 46161
+      },
+      "e11_audit_full": {
+        "mean_ms": 63.995,
+        "n": 3,
+        "p50_ms": 64.494,
+        "p95_ms": 70.54,
+        "p99_ms": 70.54,
+        "per_s": 15.6
+      },
+      "evidence_generation_register": {
+        "mean_ms": 2.463,
+        "n": 100,
+        "p50_ms": 1.976,
+        "p95_ms": 5.019,
+        "p99_ms": 7.682,
+        "per_s": 406.0
+      },
+      "memory_peak_kib_audit": 207.9,
+      "witness_observe_with_consistency_proof": {
+        "mean_ms": 2.729,
+        "n": 20,
+        "p50_ms": 2.638,
+        "p95_ms": 4.524,
+        "p99_ms": 5.399,
+        "per_s": 366.5
+      }
+    },
+    "1000": {
+      "auditor_pack_receipts_build_ms": 1061.5,
+      "auditor_pack_verify": {
+        "mean_ms": 301.707,
+        "n": 3,
+        "p50_ms": 283.826,
+        "p95_ms": 342.454,
+        "p99_ms": 342.454,
+        "per_s": 3.3
+      },
+      "checkpoint_publish": {
+        "mean_ms": 1.853,
+        "n": 20,
+        "p50_ms": 1.755,
+        "p95_ms": 2.696,
+        "p99_ms": 2.983,
+        "per_s": 539.7
+      },
+      "concurrent_auditors_4": {
+        "each": {
+          "mean_ms": 1406.633,
+          "n": 4,
+          "p50_ms": 1429.357,
+          "p95_ms": 1440.477,
+          "p99_ms": 1440.477,
+          "per_s": 0.7
+        },
+        "errors": [],
+        "wall_ms": 1474.8
+      },
+      "dataset": {
+        "pack_bytes": 2126620,
+        "statements": 1000,
+        "witness_export_bytes": 46201
+      },
+      "e11_audit_full": {
+        "mean_ms": 414.318,
+        "n": 3,
+        "p50_ms": 403.513,
+        "p95_ms": 440.273,
+        "p99_ms": 440.273,
+        "per_s": 2.4
+      },
+      "evidence_generation_register": {
+        "mean_ms": 2.122,
+        "n": 1000,
+        "p50_ms": 1.95,
+        "p95_ms": 3.371,
+        "p99_ms": 5.449,
+        "per_s": 471.3
+      },
+      "memory_peak_kib_audit": 1102.3,
+      "witness_observe_with_consistency_proof": {
+        "mean_ms": 2.983,
+        "n": 20,
+        "p50_ms": 2.593,
+        "p95_ms": 3.977,
+        "p99_ms": 6.376,
+        "per_s": 335.3
+      }
+    }
+  },
+  "host": {
+    "cpus": 4,
+    "loadavg_after": [
+      24.53369140625,
+      20.90869140625,
+      17.04150390625
+    ],
+    "loadavg_before": [
+      25.5380859375,
+      21.04248046875,
+      17.0634765625
+    ]
+  },
+  "key_rotation_validation": {
+    "mean_ms": 0.324,
+    "n": 200,
+    "p50_ms": 0.275,
+    "p95_ms": 0.633,
+    "p99_ms": 0.812,
+    "per_s": 3088.9
+  },
+  "manifest_verify": {
+    "mean_ms": 0.322,
+    "n": 200,
+    "p50_ms": 0.263,
+    "p95_ms": 0.528,
+    "p99_ms": 1.372,
+    "per_s": 3105.2
+  },
+  "note": "single host shared with other sessions; inflated by load; no extrapolation"
+}

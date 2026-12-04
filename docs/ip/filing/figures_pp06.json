@@ -1,0 +1,67 @@
+[
+  {"fig": "FIG. 1", "caption": "Receipt issuance and redemption",
+   "nodes": [
+     {"id": "102", "text": "Decision service records a decision (verdict, stages, signature)"},
+     {"id": "104", "text": "Receipt issuer: canonicalize, hash, evaluate authorizes predicate",
+      "side": ["106  Predicate: ALLOWED, not blocked, enforcing, no deny/hold/error/unavailable"]},
+     {"id": "108", "text": "Signed receipt: seal_id, global seal_number, label, record_hash, expiry, key_id"},
+     {"id": "110", "text": "Resource redeems: verify signature, binding, window, authorizes, resource"},
+     {"id": "112", "text": "Atomic insert of seal_id; first ACCEPTED, duplicate REPLAYED"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Authorization predicate and receipt body",
+   "nodes": [
+     {"id": "202", "text": "Canonical decision record"},
+     {"id": "204", "text": "Verdict == ALLOWED?"},
+     {"id": "206", "text": "Not blocked and enforcing?"},
+     {"id": "208", "text": "Any stage deny/hold/error/unavailable?"},
+     {"id": "210", "text": "Record signature verifies?"},
+     {"id": "212", "text": "authorizes = true only if all pass; otherwise a signed NO"}
+   ]},
+  {"fig": "FIG. 3", "caption": "First redemption and replay refusal",
+   "nodes": [
+     {"id": "302", "text": "Redeemer presents receipt + decision record + resource"},
+     {"id": "304", "text": "Verify signature, record hash, decision id, tenant, window, authorizes, resource"},
+     {"id": "306", "text": "INSERT seal_id into single-use table"},
+     {"id": "308", "text": "First insert -> ACCEPTED; duplicate -> REPLAYED; any failure -> typed refusal"}
+   ]},
+  {"fig": "FIG. 4", "caption": "Cross-process single-use capability",
+   "nodes": [
+     {"id": "402", "text": "Issuer mints token: principal, capability, resource, context_digest, nonce, expiry"},
+     {"id": "404", "text": "Independent worker processes consume the same token"},
+     {"id": "406", "text": "Shared nonce store: atomic INSERT OR IGNORE", "side": ["exactly one winner", "all others -> REPLAY"]},
+     {"id": "408", "text": "Per-call revocation epoch read before the nonce claim"}
+   ]},
+  {"fig": "FIG. 5", "caption": "Per-call revocation epoch",
+   "nodes": [
+     {"id": "502", "text": "Read current revocation epoch for the principal"},
+     {"id": "504", "text": "Revoked at the current epoch?"},
+     {"id": "506", "text": "Yes -> typed refusal before the nonce claim"},
+     {"id": "508", "text": "No -> proceed to token verification and nonce claim"},
+     {"id": "510", "text": "Store unavailable -> fail closed"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Governed revocation lift",
+   "nodes": [
+     {"id": "602", "text": "Lift request: principal, epoch, not_after, two approvers, reason, ticket"},
+     {"id": "604", "text": "Verify signatures, distinct approvers, window <= max, principal revoked at epoch"},
+     {"id": "606", "text": "Verify one lift per epoch; lifetime and window quotas"},
+     {"id": "608", "text": "Verify signed policy from a separate policy administrator"},
+     {"id": "610", "text": "Write policy-bound hash-chained ledger entry"},
+     {"id": "612", "text": "Anchor the entry or batch; receipt must match; unreachable -> refuse, 0 rows"}
+   ]},
+  {"fig": "FIG. 7", "caption": "Policy administrator and bound ledger",
+   "nodes": [
+     {"id": "702", "text": "Policy admin key (distinct from approvers) signs the policy"},
+     {"id": "704", "text": "Rotation statement signed by outgoing and incoming admin"},
+     {"id": "706", "text": "Issuer verifies rotation chain from a pinned root"},
+     {"id": "708", "text": "Lift entry binds policy_hash, prev_hash, entry_hash"},
+     {"id": "710", "text": "Rotated-out admin policy or lift -> refused"}
+   ]},
+  {"fig": "FIG. 8", "caption": "Batched anchoring with inclusion proofs",
+   "nodes": [
+     {"id": "802", "text": "Collect lift commitments into a batch"},
+     {"id": "804", "text": "Compute batch Merkle root"},
+     {"id": "806", "text": "One anchor call commits the root"},
+     {"id": "808", "text": "Store per-entry inclusion proof and receipt"},
+     {"id": "810", "text": "Leader dies -> reclaim under lease with same batch id and commitments"}
+   ]}
+]

@@ -1,0 +1,36 @@
+{
+  "agents_added": [
+    "bob"
+  ],
+  "agents_removed": [],
+  "attestations_stale": "NOT_IN_PACK (E10 attestations are exported separately)",
+  "authority_changed": [],
+  "contracts_added": [
+    "ctr_36ededdaf4654adb31f0d6bbe6296ece"
+  ],
+  "contracts_changed": {
+    "ctr_370a57514840bff5622d47be8366aae5": [
+      "state"
+    ]
+  },
+  "contracts_missing": [],
+  "credential_changed": [],
+  "dependencies_changed": "NOT_IN_PACK",
+  "keys_changed": {
+    "contract_root": false,
+    "scitt_keys": false
+  },
+  "log": {
+    "append_only": "VERIFIED",
+    "from_size": 4,
+    "new_statements": 3,
+    "same_log": true,
+    "to_size": 7
+  },
+  "package_changed": [],
+  "requires_revalidation": [],
+  "revocations_added": [
+    "ctr_370a57514840bff5622d47be8366aae5"
+  ],
+  "runtime_changed": []
+}

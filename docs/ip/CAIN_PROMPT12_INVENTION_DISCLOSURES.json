@@ -1,0 +1,349 @@
+{
+ "candidates": [
+  {
+   "id": "DYN-01",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Mission-envelope bound over spawn/delegate/clone; total population authority cannot exceed the mission.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Population authority conservation"
+  },
+  {
+   "id": "DYN-02",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Signed evolution lineage; capability may evolve while authority stays bounded to the last grant.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Agent evolution authority continuity"
+  },
+  {
+   "id": "DYN-03",
+   "implementation": "cain/dynasty/",
+   "mechanism": "A capability increase is formally separated from authority; only an authority dimension can require it.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Capability-to-authority separation"
+  },
+  {
+   "id": "DYN-04",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Independence graph over model/memory/dataset/tool/parent roots; quantity is not independence.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Correlated-evidence independence governance"
+  },
+  {
+   "id": "DYN-05",
+   "implementation": "cain/dynasty/",
+   "mechanism": "A clone inherits the identity relationship but must derive authority explicitly; one grant is not N.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Clone authority derivation"
+  },
+  {
+   "id": "DYN-06",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Disagreement resolved by calibration/independence, not majority; forecasts never authorize.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Collective world-model epistemic governance"
+  },
+  {
+   "id": "DYN-07",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Trace a capability from research -> model -> skill -> memory -> agent -> population -> tool.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Evolution contagion and capability-propagation provenance"
+  },
+  {
+   "id": "DYN-08",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Compute the affected population/assets from one compromised agent and emit a containment plan.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Population blast-radius authority"
+  },
+  {
+   "id": "DYN-09",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Composed capability detected before authorization; composition never creates authority.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Emergent capability composition gate"
+  },
+  {
+   "id": "DYN-10",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Embodiment identity change -> consequence change -> recertification (SIMULATED).",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Embodiment-change authority recertification"
+  },
+  {
+   "id": "DYN-11",
+   "implementation": "cain/dynasty/",
+   "mechanism": "spawn != authority escalation.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Agent spawning governance"
+  },
+  {
+   "id": "DYN-12",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Authority never amplifies through recursive delegation.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Delegation depth budget and authority decay"
+  },
+  {
+   "id": "DYN-13",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Weight = independent provenance groups, not identity count.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Sybil-resistant authority weighting"
+  },
+  {
+   "id": "DYN-14",
+   "implementation": "cain/dynasty/",
+   "mechanism": "E0-E5 extended with independence.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Collective evidence quality grading"
+  },
+  {
+   "id": "DYN-15",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Retrieval change -> behaviour change -> authority impact.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Memory-mechanism evolution governance"
+  },
+  {
+   "id": "DYN-16",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Population-scale anomaly detection and response.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Population immune system"
+  },
+  {
+   "id": "DYN-17",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Rollback is governed; quarantine never authorizes.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Evolution promotion gate / governed rollback / quarantine"
+  },
+  {
+   "id": "DYN-18",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Typed agent relationships with attenuation on edges.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Population authority fabric"
+  },
+  {
+   "id": "DYN-19",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Versioned 15-dimension agent state and delta.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Agent evolution state vector and capability delta engine"
+  },
+  {
+   "id": "DYN-20",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Deterministic 100k-case corpus; 0 false allows.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Evolutionary adversarial population lab"
+  },
+  {
+   "id": "DYN-21",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Verifiable lineage and replay.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Agent evolution graph and replay engine"
+  },
+  {
+   "id": "DYN-22",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Canonical embodiment descriptor (SIMULATED).",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Embodiment identity"
+  },
+  {
+   "id": "DYN-23",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Predictions feed consequence, not authority.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Forecast ensemble"
+  },
+  {
+   "id": "DYN-24",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Union vs composition of capabilities.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Population capability composition detector"
+  },
+  {
+   "id": "DYN-25",
+   "implementation": "cain/dynasty/",
+   "mechanism": "4 stages in the live MCP path.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "INTEGRATION",
+   "title": "Hosted evolution/population restriction-only stages"
+  },
+  {
+   "id": "DYN-26",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Properties and lab run on the hosted runtime.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "INTEGRATION",
+   "title": "Hosted verification service for P56-P70 + population lab"
+  },
+  {
+   "id": "DYN-27",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Classify safe vs unsafe capability growth by capability/risk/authority.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Capability-risk-authority frontier"
+  },
+  {
+   "id": "DYN-28",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Economic capability does not grant financial authority; minimum authority from value/risk/depth.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Machine economy authority and economic consequence envelope"
+  },
+  {
+   "id": "DYN-29",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Governability is separate from performance; detect improved-but-less-governable.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Agent fitness and governability vectors"
+  },
+  {
+   "id": "DYN-30",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Material model change and fast-weight update invalidate continuity.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Model authority manifest and fast-weight/adapter governance"
+  },
+  {
+   "id": "DYN-31",
+   "implementation": "cain/dynasty/",
+   "mechanism": "A dependency change requires impact analysis and recertification.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Dependency authority impact analysis"
+  },
+  {
+   "id": "DYN-32",
+   "implementation": "cain/dynasty/",
+   "mechanism": "SOURCE->DEPENDENCY->BUILD->AGENT->SKILL->MODEL->TOOL->DEPLOYMENT->EXECUTION propagation.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Evolution supply-chain propagation graph"
+  },
+  {
+   "id": "DYN-33",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Research result -> implementation + evidence plan.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Research-to-product compiler"
+  },
+  {
+   "id": "DYN-34",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Research result -> IP triage (not a legal conclusion).",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "ENGINEERING",
+   "title": "Research-to-IP compiler"
+  },
+  {
+   "id": "DYN-35",
+   "implementation": "cain/dynasty/",
+   "mechanism": "A software factory may propose but not authorize its own deployment.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Autonomous patch authority and software-factory non-self-authorization"
+  },
+  {
+   "id": "DYN-36",
+   "implementation": "cain/dynasty/",
+   "mechanism": "agent->capability->skill->tool->model->environment->outcome; duplication/emergence/dangerous combos.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "NOVEL",
+   "title": "Population capability graph"
+  },
+  {
+   "id": "DYN-37",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Reciprocal authorization, circular delegation, self-approval, launder paths.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Collective collusion and authority-laundering detection"
+  },
+  {
+   "id": "DYN-38",
+   "implementation": "cain/dynasty/",
+   "mechanism": "Deterministic adversarial population lab plus mutation co-evolution.",
+   "status": "implemented+tested",
+   "test_evidence": "tests/test_dynasty.py",
+   "tier": "UNUSUAL",
+   "title": "Evolutionary red-team co-evolution harness"
+  }
+ ],
+ "disclaimer": "Every entry is a POTENTIAL invention-disclosure candidate. NOT a legal conclusion; NOT patentable, NOT patented, NOT novel as a matter of law. No prior-art search has been performed.",
+ "generated_at": 1791437754.5376525,
+ "schema": "CAIN42/PROMPT12-INVENTION-DISCLOSURES/v1"
+}

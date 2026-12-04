@@ -1,0 +1,165 @@
+{
+  "graph": "CAIN_FAILURE_KNOWLEDGE (E16 slice)",
+  "date": "2026-10-04",
+  "scope": "engines below the contract fabric (E13 covers the fabric)",
+  "findings": [
+    {
+      "id": "E16-OS-1",
+      "product": "OpenShell",
+      "severity": "HIGH",
+      "status": "FIXED (local, not deployed)",
+      "attack": "file action outside the policy's paths via the check endpoint (POST /fabric/openshell/enforce-sandbox, SDK cain.sandbox.check)",
+      "precondition": "any tenant API key; agent with default or narrow policy",
+      "root_cause": "allowed_paths/read_only_paths were applied only to exec arguments; read/write/other action types consulted only the forbidden list",
+      "observed": "write /etc/cron.d/evil, read /root/.aws/credentials, write /app/data/billing.db, read /tmp/.. -> ALLOW",
+      "impact": "a customer runtime that trusts the check would let an agent write outside its workspace",
+      "mitigation": "_vet_file_target: absolute path required; reads inside allowed or read-only paths; any other non-exec non-network action judged as a write; normpath and realpath both checked",
+      "regression": "tests/test_e16_war_room.py::test_os1_*",
+      "affected_files": [
+        "platform-gateway/cain_openshell_gateway.py",
+        "cain/cain_openshell_gateway.py"
+      ],
+      "side_effect": "cain_frontier_pipelines.py pipeline C (read /data/health_records/...) would now be DENIED; that module has no importers"
+    },
+    {
+      "id": "E16-OS-2",
+      "product": "OpenShell",
+      "severity": "MEDIUM",
+      "status": "FIXED (local, not deployed)",
+      "attack": "short option with a glued path: grep -F -f/etc/passwd hay",
+      "precondition": "check endpoint: any tenant key. execute: operator credential",
+      "root_cause": "any argument starting with '-' skipped path vetting unless it used --opt=PATH",
+      "observed": "real sandbox child (uid nobody) exited 0 and printed the root line of /etc/passwd, a forbidden path; check endpoint ALLOWED grep -f/root/notes",
+      "mitigation": "arguments starting with '-' that contain '/' or '~' are refused (use --opt=PATH or a separate argument, both vetted)",
+      "regression": "tests/test_e16_war_room.py::test_os2_*"
+    },
+    {
+      "id": "E16-OS-3",
+      "product": "OpenShell",
+      "severity": "LOW",
+      "status": "FIXED (local, not deployed)",
+      "attack": "network egress to loopback services (gateway on 127.0.0.1:8088/8098) for a policy that removed loopback",
+      "root_cause": "127.0.0.1 and localhost hard-coded as always allowed",
+      "mitigation": "only the policy's network_egress_allowlist counts (the default list still contains loopback, so default behaviour is unchanged)",
+      "regression": "tests/test_e16_war_room.py::test_os3_loopback_egress_follows_the_policy"
+    },
+    {
+      "id": "E16-OS-4",
+      "product": "OpenShell",
+      "severity": "MEDIUM",
+      "status": "FIXED (local, not deployed)",
+      "attack": "tenant policy with forbidden_paths=[] and forbidden_binaries=[] (register-policy is self-serve for member keys)",
+      "root_cause": "the registered policy replaced the built-in floor; mint_capability_token accepted any TTL and its docstring claimed anti-replay nonces that are never recorded",
+      "mitigation": "built-in forbidden paths and binaries are unioned into every stored policy; token TTL 1..300 s (400 on the route); docstring states tokens are reusable until expiry",
+      "regression": "tests/test_e16_war_room.py::test_os4_*"
+    },
+    {
+      "id": "E16-MV-2",
+      "product": "MemVault",
+      "severity": "MEDIUM",
+      "status": "FIXED (local, not deployed)",
+      "attack": "agent key writes with source_type=system to obtain trust=high",
+      "root_cause": "provenance source_type is declared by the writer",
+      "observed": "an agent-written memory passed min_trust='high' retrieval",
+      "mitigation": "the route passes the bound principal kind; agent keys may not declare system/user",
+      "regression": "tests/test_e16_war_room.py::test_mv2_*"
+    },
+    {
+      "id": "E16-MV-3",
+      "product": "MemVault",
+      "severity": "MEDIUM",
+      "status": "FIXED (local, not deployed)",
+      "attack": "agent B writes the same key in the shared namespace to demote agent A's record (e.g. payee details)",
+      "root_cause": "supersede looked up the active record by (namespace, key) only",
+      "mitigation": "in 'shared' a write supersedes only the writer's own record; both records stay visible with their agent_id",
+      "regression": "tests/test_e16_war_room.py::test_mv3_other_agent_cannot_supersede_shared_record"
+    },
+    {
+      "id": "E16-MV-1",
+      "product": "MemVault",
+      "severity": "MEDIUM",
+      "status": "OPEN -- owner decision (API contract change)",
+      "attack": "any key of a tenant names another agent_id to read or write that agent's namespace",
+      "root_cause": "namespaces are keyed by caller-supplied agent_id; agent API keys are not bound to MemVault agent ids",
+      "proposal": "bind agent keys to an agent_id (or a set) at key creation; service/human keys keep the current behaviour"
+    },
+    {
+      "id": "E16-MV-4",
+      "product": "MemVault",
+      "severity": "LOW",
+      "status": "OPEN -- owner decision",
+      "attack": "an agent key revokes other agents' memories (release is human-only, revoke is not)",
+      "proposal": "agent keys revoke only their own namespace once MV-1 binding exists"
+    },
+    {
+      "id": "E16-SC-1",
+      "product": "SCITT",
+      "severity": "MEDIUM",
+      "status": "FIXED (local, not deployed)",
+      "attack": "an agent key registers a statement with issuer='auditor'; the signed receipt looked identical to one from a person or service",
+      "root_cause": "issuer is caller text and the entry recorded nothing about who registered it",
+      "mitigation": "entry carries registrant_kind (agent|service|human|unknown) bound by the gateway; covered by the leaf hash and the signed root",
+      "regression": "tests/test_e16_war_room.py::test_sc1_entry_records_registrant_kind",
+      "limitation": "kind only, not the key identity; issuer stays an unverified claim"
+    },
+    {
+      "id": "E16-SC-2",
+      "product": "SCITT",
+      "severity": "MEDIUM",
+      "status": "FIXED in verifier (local); published auditor kit NOT re-issued",
+      "attack": "present a receipt from tenant B's log to an auditor of tenant A",
+      "root_cause": "one notary key signs every tenant's log; neither verifier pinned the log id",
+      "mitigation": "verify_receipt_offline(expected_log_id=...) and scitt_verify_offline.py --log-id",
+      "regression": "tests/test_e16_war_room.py::test_sc2_*"
+    },
+    {
+      "id": "E16-RIG-L1",
+      "product": "RIG",
+      "severity": "LOW",
+      "status": "OPEN -- known limit",
+      "attack": "delete the newest audit rows",
+      "root_cause": "hash chain has no external anchor",
+      "proposal": "anchor the RIG audit head in the tenant's SCITT log periodically",
+      "regression": "tests/test_e16_war_room.py::test_rig_known_limit_audit_tail_truncation_not_detected (asserts the limit so a fix flips it)"
+    },
+    {
+      "id": "E16-PERF-1",
+      "product": "MemVault",
+      "severity": "PERF",
+      "status": "FIXED (local, not deployed)",
+      "root_cause": "search HMAC-checked every row in the namespace before ranking (O(n))",
+      "observed": "~245 ms/search at 300 memories (profiled, host load ~45 on 4 vCPU) -> ~102 ms after",
+      "mitigation": "rank first, integrity-check rows in rank order until top_k intact rows are found; every returned row is still verified"
+    },
+    {
+      "id": "E16-DUP-1",
+      "product": "all four",
+      "severity": "MEDIUM",
+      "status": "FIXED (synced)",
+      "root_cause": "cain/cain_openshell_gateway.py and cain/cain_rig_identity.py had drifted from platform-gateway/ (the cain/ OpenShell copy still had the newline/redirection check bypass fixed in d8a5ab1)",
+      "mitigation": "cain/ copies re-synced from platform-gateway/; a parity test is a recommended next step"
+    },
+    {
+      "id": "E16-CITE-1",
+      "product": "public sites",
+      "severity": "HIGH (public truth)",
+      "status": "OPEN -- homepages are owner-gated",
+      "attack": "n/a (integrity of public claims)",
+      "observed": "9 of 17 arXiv ids on the live homepages/changelogs resolve to unrelated papers (cosmology, partition theory, bioinformatics, ...)",
+      "proposal": "remove the 9, re-word the 8 real ones as 'related work', never 'based on'; see RESEARCH_VALIDATION_MATRIX.json"
+    }
+  ],
+  "attacks_that_held": [
+    "RIG: delegation scope widening (/data*, *, /database, /) refused",
+    "RIG: delegation action widening refused",
+    "RIG: stolen token without the agent key refused (PoP)",
+    "RIG: 8-thread double spend -> exactly 1 winner",
+    "RIG: revoked ancestor kills descendant tokens and minting",
+    "RIG: audit row edit detected",
+    "OpenShell: capability token bound to agent/action/resource; forged MAC refused",
+    "MemVault: cross-namespace write refused; unscoped search refused; DB content tamper dropped on read",
+    "SCITT: rewritten leaf fails consistency against an earlier signed checkpoint; forged SD-JWT disclosure refused",
+    "Gateway: frontier20_gate operator-only match, tenant binding fails closed when unbound (code read)"
+  ],
+  "tests": "tests/test_e16_war_room.py"
+}

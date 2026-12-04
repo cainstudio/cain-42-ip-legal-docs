@@ -1,0 +1,67 @@
+[
+  {"fig": "FIG. 1", "caption": "Governed shared-memory fabric",
+   "nodes": [
+     {"id": "102", "text": "Agent processes (signed write and read requests)"},
+     {"id": "104", "text": "Memory service: per-tenant signed hash-chained log, authority block on every read",
+      "side": ["106  Action gate: refuses an action justified only by memory",
+               "108  Cross-domain reader: signed grant + inclusion proofs"]},
+     {"id": "110", "text": "External anchor: commits the tenant head; detects fork/rewind"},
+     {"id": "112", "text": "Compaction and erasure service: prefix certificate, key destruction, tail link"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Record format and per-tenant chain",
+   "nodes": [
+     {"id": "202", "text": "Record fields: tenant, seq, agent, kind, key, value, confidence, verification, provenance, time"},
+     {"id": "204", "text": "prev = previous chain-entry hash"},
+     {"id": "206", "text": "record_hash = H(domain || canonical(record fields))"},
+     {"id": "208", "text": "entry_hash = H(prev || record_hash)"},
+     {"id": "210", "text": "signature = Ed25519(writer key, record_hash)"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Read and the authority firewall",
+   "nodes": [
+     {"id": "302", "text": "Read request from an agent of a tenant"},
+     {"id": "304", "text": "Return matching records + authority block: grants_authority=false, authority_effect=none, executable=false"},
+     {"id": "306", "text": "Proposed action with an evidence list"},
+     {"id": "308", "text": "Authority evaluated from a signed grant, decision or policy, not from memory"},
+     {"id": "310", "text": "If the only support is memory -> AUTHORITY_FROM_MEMORY_REFUSED"}
+   ]},
+  {"fig": "FIG. 4", "caption": "Cross-domain grant, proof and revocation",
+   "nodes": [
+     {"id": "402", "text": "Grantor domain A signs a grant: grantee, kinds, mission, scope, expiry, nonce, root"},
+     {"id": "404", "text": "Reader in domain B presents the grant and a query"},
+     {"id": "406", "text": "Service returns only matching records, each with an inclusion proof"},
+     {"id": "408", "text": "Reader verifies grant signature, grantee, expiry, kind, mission and each proof"},
+     {"id": "410", "text": "Revocation: signed record; revoked state and nonce persist across restart"}
+   ]},
+  {"fig": "FIG. 5", "caption": "External head anchoring and fork/rewind detection",
+   "nodes": [
+     {"id": "502", "text": "Store serves head H and length L"},
+     {"id": "504", "text": "Anchor commits head H* and length L* to an independent quorum"},
+     {"id": "506", "text": "Compare H with H*; H must equal or descend from H*"},
+     {"id": "508", "text": "H not equal or descendant -> report FORK"},
+     {"id": "510", "text": "L < L* -> report REWIND; serve anchored prefix or require proof"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Verifiable compaction and key-level erasure",
+   "nodes": [
+     {"id": "602", "text": "Each record encrypted under a per-record key"},
+     {"id": "604", "text": "Deletion destroys the key and writes a signed destruction receipt"},
+     {"id": "606", "text": "Compaction selects a prefix; certificate binds prefix_root, count, range, tail_hash"},
+     {"id": "608", "text": "Prefix deleted; VACUUM; retained suffix chains from the certified tail"},
+     {"id": "610", "text": "Auditor reproduces prefix_root from the pre-deletion hashes"}
+   ]},
+  {"fig": "FIG. 7", "caption": "Field-level selective disclosure",
+   "nodes": [
+     {"id": "702", "text": "Record committed field-by-field under a signed field root"},
+     {"id": "704", "text": "Signed grant binds reader, fields, expiry"},
+     {"id": "706", "text": "Scoped view: visible fields + inclusion proofs + completeness indicator"},
+     {"id": "708", "text": "Client verifies grant, rejects fields outside scope, requires completeness, verifies proofs"},
+     {"id": "710", "text": "Client re-checks revocation; cached grant exposure bounded by TTL"}
+   ]},
+  {"fig": "FIG. 8", "caption": "Effect-intent reconciliation",
+   "nodes": [
+     {"id": "802", "text": "Signed intent (proposal) record"},
+     {"id": "804", "text": "Signed decision (authority) record"},
+     {"id": "806", "text": "Signed effect (executor) record"},
+     {"id": "808", "text": "Reconcile: intent/decision/effect identifiers, parameter hashes, verdict, count"},
+     {"id": "810", "text": "Findings: unauthorized effect, silent failure, orphan, substitution, double effect"}
+   ]}
+]

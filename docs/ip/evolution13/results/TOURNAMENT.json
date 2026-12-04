@@ -1,0 +1,10 @@
+{
+  "chains_run": 40,
+  "distinct_defended_surfaces": 15,
+  "findings": [],
+  "grants_authority": false,
+  "label": "RESEARCH_EVIDENCE",
+  "meaning": "the attacker found these disagreements with the oracle; zero findings is not proof of security",
+  "rounds": 4,
+  "schema": "cain.e13.tournament/1"
+}

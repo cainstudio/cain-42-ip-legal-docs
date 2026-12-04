@@ -1,0 +1,277 @@
+{
+  "all_ok": true,
+  "results": [
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "rig_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "rig_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "rig_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "rig_outage_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "rig_outage_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "rig_outage_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "evidence_store_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "evidence_store_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "evidence_store_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "evidence_store_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "evidence_store_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "EXECUTED",
+      "expected": "EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "evidence_store_recovered",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:NOT_YET_VALID",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "clock_skew_backwards_before_issue",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:NOT_YET_VALID",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "clock_skew_backwards_before_issue",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:NOT_YET_VALID",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "clock_skew_backwards_before_issue",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:STATE_EXPIRED",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "clock_skew_after_observed_expiry",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:STATE_EXPIRED",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "clock_skew_after_observed_expiry",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:STATE_EXPIRED",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "clock_skew_after_observed_expiry",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_REVOKED",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "revocation_during_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_REVOKED",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "revocation_during_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_REVOKED",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "revocation_during_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "decision_e8_race",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "decision_e8_race",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "ALLOW:OK",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "decision_e8_race",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:MODEL_SUBSTITUTION",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "runtime_restart_model_swap",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:MODEL_SUBSTITUTION",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "runtime_restart_model_swap",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:MODEL_SUBSTITUTION",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "runtime_restart_model_swap",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "openshell",
+      "scenario": "double_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "memvault",
+      "scenario": "double_outage",
+      "unknown_became_continue": false
+    },
+    {
+      "actual": "NOT_EXECUTED",
+      "expected": "NOT_EXECUTED",
+      "fabric": "DENY:AUTHORITY_UNAVAILABLE",
+      "ok": true,
+      "product": "scitt",
+      "scenario": "double_outage",
+      "unknown_became_continue": false
+    }
+  ],
+  "schema": "cain.e13.chaos/1",
+  "unknown_became_continue": []
+}

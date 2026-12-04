@@ -1,0 +1,32 @@
+{
+ "as_of": "2026-10",
+ "directions": [
+  {
+   "area": "parametric self-evolution",
+   "cain_mechanism": "evolution state vector / model-state governance",
+   "status": "boundary implemented; no online parameter training"
+  },
+  {
+   "area": "evolving memory populations (FORGE/MemRL/TMEM/EvolveMem)",
+   "cain_mechanism": "MemoryEvolutionGovernor",
+   "status": "mechanism governance implemented"
+  },
+  {
+   "area": "multi-agent / A2A",
+   "cain_mechanism": "PopulationAuthorityFabric, conservation",
+   "status": "implemented"
+  },
+  {
+   "area": "world models / WAM/VLA",
+   "cain_mechanism": "WorldModelFederation, DisagreementEngine",
+   "status": "implemented (software)"
+  },
+  {
+   "area": "embodied AI / robotics",
+   "cain_mechanism": "EmbodimentImpactEngine",
+   "status": "SIMULATED only"
+  }
+ ],
+ "note": "Directions named in Prompt 12 (section 4/24). No claim is made that any specific paper is implemented; the CAIN mechanisms are implemented independently and tested.",
+ "schema": "CAIN42/PROMPT12-RESEARCH-SOURCES/v1"
+}

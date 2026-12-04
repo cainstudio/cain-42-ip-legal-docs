@@ -1,0 +1,137 @@
+{
+  "cleanroom_verify_result": {
+    "mean_ms": 6.22,
+    "n": 300,
+    "p50_ms": 2.05,
+    "p95_ms": 16.22,
+    "p99_ms": 109.238,
+    "per_s": 160.8
+  },
+  "compile_1_policy": {
+    "mean_ms": 0.888,
+    "n": 40,
+    "p50_ms": 0.577,
+    "p95_ms": 1.729,
+    "p99_ms": 3.149,
+    "per_s": 1126.4
+  },
+  "compile_64_policies": {
+    "mean_ms": 54.614,
+    "n": 6,
+    "p50_ms": 40.498,
+    "p95_ms": 141.531,
+    "p99_ms": 141.531,
+    "per_s": 18.3
+  },
+  "conformance_full_suite": {
+    "per_vector_ms": {
+      "AUD-01": 446,
+      "AUTH-01": 108,
+      "BND-01": 327,
+      "CAP-01": 186,
+      "CMP-01": 14,
+      "CMP-02": 191,
+      "CON-01": 816,
+      "DEL-01": 28,
+      "DEL-02": 150,
+      "EVD-01": 464,
+      "FC-01": 91,
+      "ID-01": 1953,
+      "MOD-01": 58,
+      "POL-01": 71,
+      "PRO-01": 329,
+      "PRO-02": 0,
+      "PRO-03": 0,
+      "REV-01": 268,
+      "RPL-01": 279,
+      "RUN-01": 128,
+      "RUN-02": 0,
+      "STL-01": 134,
+      "STL-02": 160,
+      "TEN-01": 660,
+      "UNK-01": 56,
+      "UNK-02": 15
+    },
+    "seconds": 8.21,
+    "vectors_per_s": 2.8,
+    "vectors_run": 23
+  },
+  "coverage_map_static_scan": {
+    "mean_ms": 32.078,
+    "n": 10,
+    "p50_ms": 10.352,
+    "p95_ms": 117.522,
+    "p99_ms": 117.522,
+    "per_s": 31.2
+  },
+  "host": {
+    "cpus": 4,
+    "loadavg_after": [
+      44.208984375,
+      52.45703125,
+      50.09326171875
+    ],
+    "loadavg_before": [
+      49.51904296875,
+      54.04150390625,
+      50.5009765625
+    ],
+    "machine": "x86_64",
+    "python": "3.14.4"
+  },
+  "iam_translate_compile_preserve": {
+    "mean_ms": 155.564,
+    "n": 20,
+    "p50_ms": 131.885,
+    "p95_ms": 274.365,
+    "p99_ms": 374.485,
+    "per_s": 6.4
+  },
+  "ir_size_bytes": 500,
+  "library_verify_result": {
+    "mean_ms": 2.896,
+    "n": 300,
+    "p50_ms": 1.36,
+    "p95_ms": 8.509,
+    "p99_ms": 26.877,
+    "per_s": 345.4
+  },
+  "memory_peak_kib_compile_64": 564.2,
+  "memory_peak_kib_conformance_suite": 12378.0,
+  "multi_tenant_compile_10x8": {
+    "mean_ms": 56.149,
+    "n": 4,
+    "p50_ms": 67.937,
+    "p95_ms": 75.173,
+    "p99_ms": 75.173,
+    "per_s": 17.8
+  },
+  "note": "single host shared with other sessions; numbers are inflated by load; no extrapolation",
+  "package_size_bytes_1_policy": 2225,
+  "package_size_bytes_64_policies": 99803,
+  "result_size_bytes": 14394,
+  "semantic_diff": {
+    "mean_ms": 0.555,
+    "n": 1000,
+    "p50_ms": 0.219,
+    "p95_ms": 2.357,
+    "p99_ms": 3.643,
+    "per_s": 1802.4
+  },
+  "semantic_digest": {
+    "mean_ms": 0.164,
+    "n": 2000,
+    "p50_ms": 0.094,
+    "p95_ms": 0.231,
+    "p99_ms": 1.313,
+    "per_s": 6090.2
+  },
+  "validation_envelope_check": {
+    "mean_ms": 3.232,
+    "n": 400,
+    "p50_ms": 0.538,
+    "p95_ms": 2.793,
+    "p99_ms": 5.908,
+    "per_s": 309.4
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "cain.evolution3.baseline.v1",
+ "date": "2026-10-04",
+ "extension_point": "cain_governance_contract.risk_score (static table)",
+ "existing_predictive_modules": [
+  {
+   "module": "trust_graph.predictive_trust_decision",
+   "finding": "defined twice (lines 1474, 2624); first is dead (shadowed)",
+   "reused": false
+  },
+  {
+   "module": "cain_predictive_trust",
+   "lines": 2979,
+   "importers": 1,
+   "reused": false
+  },
+  {
+   "module": "cain_counterfactual*",
+   "reused": false,
+   "why": "no contract/E8 binding"
+  },
+  {
+   "module": "cain_drift_detector/cain_trust_drift",
+   "reused": false,
+   "why": "config drift, not outcome drift"
+  }
+ ],
+ "defects": [
+  {
+   "id": "E3-F1",
+   "severity": "MEDIUM",
+   "found_by": "attack engine",
+   "summary": "non-canonical forecast crashed decision tx (no denial receipt)",
+   "status": "FIXED",
+   "test": "test_noncanonical_forecast_is_a_receipted_denial_not_a_crash"
+  },
+  {
+   "id": "E3-F2",
+   "severity": "LOW",
+   "found_by": "tests",
+   "summary": "Laplace prior inflated low-risk forecasts after 1 observation",
+   "status": "FIXED (MIN_HISTORY=10)"
+  },
+  {
+   "id": "E3-F3",
+   "severity": "LOW",
+   "found_by": "prediction benchmark",
+   "summary": "find -fprint misclassified as read",
+   "status": "RECORDED as known failure mode; caught at runtime by divergence revocation"
+  },
+  {
+   "id": "E3-F4",
+   "severity": "MEDIUM",
+   "found_by": "self-review",
+   "summary": "fs pre-snapshot would have been returned to API clients",
+   "status": "FIXED before commit"
+  },
+  {
+   "id": "E5-F2",
+   "severity": "MEDIUM",
+   "found_by": "session -de's E5 attack generator (peer)",
+   "summary": "unhashable min_trust raised TypeError out of validate_request: no denial receipt, HTTP 503; the clean-room verifier had the same lookup",
+   "status": "FIXED 10688f7, live 09:58Z",
+   "test": "test_malformed_min_trust_is_a_receipted_denial"
+  }
+ ],
+ "ops": [
+  "deploy_rolling.sh 90s green timeout too short under load 42 (green healthy after ~2.5 min)"
+ ]
+}

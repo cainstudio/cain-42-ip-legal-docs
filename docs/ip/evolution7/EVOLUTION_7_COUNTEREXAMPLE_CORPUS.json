@@ -1,0 +1,319 @@
+{
+ "schema": "cain.counterexample.corpus.v1",
+ "generated": "2026-10-04",
+ "note": "COUNTEREXAMPLE != HISTORICAL EVENT: only entries with historical_event=true happened in the real system.",
+ "entries": [
+  {
+   "id": "CX-E7-001",
+   "class": "property",
+   "origin": "z3 (Evolution 7 SMT query, raw encoding without RIG's normalization precondition)",
+   "historical_event": false,
+   "property": "DELEGATION_SCOPE_ATTENUATION",
+   "attack": "register a child scope with trailing slashes under a parent prefix scope ending in '//*'",
+   "counterexample": {
+    "child": "C///",
+    "parent": "C//*",
+    "resource": "C/KR"
+   },
+   "root_cause": "_scope_within() is only sound on normalized scopes; it treats 'C///' as a concrete scope whose rstrip is 'C', so it covers 'C/KR', which 'C//*' does not",
+   "fix": "none needed in production: register_agent() normalizes scopes with _norm_resource() BEFORE _scope_within(); the normalization is now documented and tested as a load-bearing security precondition",
+   "verification": "z3 decomposition C1..C10 UNSAT under the normalization precondition; bounded exhaustive check of the real functions; regression test_cx_e7_001_regression_real_rig_refuses_the_escalating_delegation",
+   "regression": "tests/test_contract_assurance.py",
+   "replay": {
+    "kind": "rig_scope_raw",
+    "input": {
+     "child": "C///",
+     "parent": "C//*",
+     "resource": "C/KR"
+    }
+   }
+  },
+  {
+   "id": "CX-E7-M01",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "replay check removed",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "replayed",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "POP_REPLAY"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M02",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "policy fail-open on UNAVAILABLE",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "unavailable",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "POLICY_UNAVAILABLE"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M03",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "revoked RIG ancestor ignored",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ancestor_revoked",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "AUTHORITY_REVOKED"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M04",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "quorum fail-open",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "missing"
+    },
+    "expect": [
+     "DENY",
+     "QUORUM_MISSING"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M05",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "tenant check bypassed",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "other_tenant",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "TENANT_MISMATCH"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M06",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "governance epoch ignored",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "stale",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "STALE_EPOCH"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M07",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "RIG outage fails open",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "unavailable",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "ok",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "AUTHORITY_UNAVAILABLE"
+    ]
+   }
+  },
+  {
+   "id": "CX-E7-M08",
+   "class": "counterexample",
+   "origin": "Evolution 7 mutation testing of the conformance checker (a deliberately broken decide(), never deployed)",
+   "historical_event": false,
+   "property": "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL",
+   "attack": "argv0 condition skipped",
+   "root_cause": "synthetic mutant",
+   "fix": "n/a (the live decide() was never broken this way)",
+   "verification": "the checker minimized the mutant's failure to this single-fault vector, where the mutant returned ALLOW",
+   "regression": "tests/test_contract_assurance.py (replay asserts the LIVE decide() denies this vector with this reason)",
+   "replay": {
+    "kind": "decide_vector",
+    "vector": {
+     "tenant": "ok",
+     "state": "ACTIVE",
+     "time": "ok",
+     "uses": "ok",
+     "epoch": "ok",
+     "snapshot": "ok",
+     "runtime": "ok",
+     "environment": "ok",
+     "policy": "ok",
+     "request": "condition_argv0",
+     "invocation": "ok",
+     "quorum": "ok"
+    },
+    "expect": [
+     "DENY",
+     "CONDITION_ARGV0_IN"
+    ]
+   }
+  },
+  {
+   "id": "CX-E5-F2",
+   "class": "root cause",
+   "origin": "historical defect found by session -de's E5 attack generator, fixed in 10688f7 (2026-10-04)",
+   "historical_event": true,
+   "property": "UNKNOWN/ERROR never becomes ALLOW, and every refusal is receipted",
+   "attack": "memory_read with an unhashable min_trust ({}), which raised TypeError inside validate_request",
+   "root_cause": "decide() caught only ContractError; a TypeError escaped, so the transaction rolled back with no denial receipt (false 503)",
+   "fix": "10688f7: validate_request type-checks min_trust; decide() maps any validator fault to MALFORMED_REQUEST",
+   "verification": "replayed here against the live decide()",
+   "regression": "tests/test_governance_contract.py::test_malformed_min_trust_is_a_receipted_denial + this corpus",
+   "replay": {
+    "kind": "decide_request",
+    "kind_override": "memory_read",
+    "request": {
+     "namespace": "alice",
+     "query": "q",
+     "top_k": 3,
+     "min_trust": {}
+    },
+    "expect_reason": "MALFORMED_REQUEST"
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "schema": "cain.counterexample.corpus.v1",
+ "generated": "2026-10-04",
+ "note": "Real findings while building E9 (all fixed before commit). historical_event=true means it happened in this repo's code, not in production.",
+ "entries": [
+  {
+   "id": "E9-F1",
+   "class": "SecurityFailure",
+   "historical_event": true,
+   "affected": "routers/governance_packages.runtime() (pre-commit)",
+   "exploit_pattern": "first package request on a fresh process hangs its worker thread forever (nested non-reentrant lock)",
+   "root_cause": "runtime() called registry() while holding _lock; registry() takes _lock",
+   "remediation": "registry() resolved before acquiring _lock",
+   "regression": "tests/test_governance_packages_api.py::test_regression_first_request_on_a_fresh_process_does_not_deadlock",
+   "found_by": "SDK end-to-end test hung; faulthandler stack"
+  },
+  {
+   "id": "E9-F2",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "design of anti-rollback (pre-commit)",
+   "exploit_pattern": "suspend the newer package, then activate an older one = rollback around the guard",
+   "root_cause": "guard compared only with the CURRENT active package",
+   "remediation": "track the newest publication EVER activated (max_activated_pub_seq); older ones can never be activated again",
+   "regression": "tests/test_governance_package_runtime.py::test_anti_rollback_direct_and_via_suspend",
+   "found_by": "self-review"
+  },
+  {
+   "id": "E9-F3",
+   "class": "VerificationFailure",
+   "historical_event": true,
+   "affected": "scripts/govreg_verify_offline.py (pre-commit)",
+   "exploit_pattern": "clean-room verifier and runtime could disagree on a dead package's label (EXPIRED vs SUPERSEDED)",
+   "root_cause": "verifier stored expiry per event; runtime applies expiry only to the legality view and the final read",
+   "remediation": "verifier mirrors derive(): expiry applied to views, never stored",
+   "regression": "tests/test_governance_package_runtime.py::test_registry_export_verifies_offline_and_states_agree",
+   "found_by": "self-review"
+  },
+  {
+   "id": "E9-F4",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "MONITORING mode semantics (pre-commit)",
+   "exploit_pattern": "switching PROTECTED->MONITORING broke outstanding contracts; the alternative (keep returning a bound digest for a revoked package) would fabricate validity",
+   "root_cause": "monitoring returned the bound digest when OK and the plain digest when not",
+   "remediation": "MONITORING never binds; any mode change invalidates outstanding contracts in both directions (documented, tested)",
+   "regression": "tests/test_governance_package_runtime.py::test_mode_change_invalidates_outstanding_contracts_both_ways",
+   "found_by": "test failure"
+  },
+  {
+   "id": "E9-F5",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "package_status ordering (pre-commit)",
+   "exploit_pattern": "explain() said DENIED instead of REVOKED for a revoked package's contract",
+   "root_cause": "'no active package' checked before the contract's own package state",
+   "remediation": "look up the contract's package first and report its state",
+   "regression": "tests/test_governance_package_runtime.py::test_revocation_denies_next_use",
+   "found_by": "smoke test"
+  },
+  {
+   "id": "E9-F6",
+   "class": "VerificationFailure",
+   "historical_event": true,
+   "affected": "z3 lemma P4 path transitivity",
+   "exploit_pattern": "monolithic query returned UNKNOWN in one run and UNSAT in an identical one (solver fragility)",
+   "root_cause": "string-theory search",
+   "remediation": "case split with explicit prefix witnesses; 17/17 UNSAT stable across 3 runs",
+   "regression": "tests/test_governance_package_runtime.py::test_operator_lemmas_are_proved",
+   "found_by": "proof run"
+  },
+  {
+   "id": "E9-F7",
+   "class": "SecurityFailure",
+   "historical_event": true,
+   "affected": "routers/subdomains.py direct product routes (committed in bcbfc49, never deployed)",
+   "exploit_pattern": "with openshell at PROTECTED, any tenant key could still exec via POST /fabric/openshell/execute-sandboxed (and write memory / register evidence via the MemVault and SCITT direct routes) with no package, no contract and no E8 commit",
+   "root_cause": "boundary modes were consulted only on the contract path; the direct routes never read them",
+   "remediation": "_boundary_guard on execute-sandboxed, mint-token, inspect-write, search, register-statement: 403 BOUNDARY_PROTECTED at PROTECTED/HIGH_ASSURANCE; unreadable mode store fails closed",
+   "regression": "tests/test_governance_packages_api.py::test_direct_product_routes_refuse_at_a_protected_boundary, ::test_unreadable_mode_store_fails_closed_on_direct_routes",
+   "found_by": "session -78 (E12 forensic coverage map) -- independent review, not self-found",
+   "exploited": false
+  },
+  {
+   "id": "E8-F1",
+   "class": "SemanticFailure",
+   "historical_event": true,
+   "affected": "ir_leq (E8)",
+   "note": "kept fixed; regression test retained in tests/test_governance_compiler.py",
+   "regression": "tests/test_governance_compiler.py::test_regression_optimized_narrowing_is_not_reported_as_widening"
+  }
+ ]
+}

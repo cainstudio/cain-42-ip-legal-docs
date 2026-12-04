@@ -1,0 +1,69 @@
+[
+  {"fig": "FIG. 1", "caption": "Byzantine collective correctness system",
+   "nodes": [
+     {"id": "102", "text": "Panel of n oracles; up to m colluding"},
+     {"id": "104", "text": "Majority aggregator (2-of-3, 3-of-5, 4-of-7); records dissent"},
+     {"id": "106", "text": "Learner: candidate rules consistent with majority labels"},
+     {"id": "108", "text": "Independent auditor: fresh rows; accepts only on agreement"},
+     {"id": "110", "text": "Anchor: independent source for repair"},
+     {"id": "112", "text": "Repair controller: sample, attribute, quarantine, re-identify"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Quorum law n > 2m",
+   "nodes": [
+     {"id": "202", "text": "Inputs: n oracles, m colluders"},
+     {"id": "204", "text": "n > 2m?"},
+     {"id": "206", "text": "No -> refuse to certify"},
+     {"id": "208", "text": "Yes -> majority label is the honest majority label (independent honest oracles)"},
+     {"id": "210", "text": "Audit fresh rows; accept only on agreement"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Independent vs shared honest error",
+   "nodes": [
+     {"id": "302", "text": "Independent channel: each oracle flips independently with probability p"},
+     {"id": "304", "text": "Shared channel: the same rows flip for a plurality of oracles"},
+     {"id": "306", "text": "Compare verified correctness under both channels"},
+     {"id": "308", "text": "Drop beyond threshold -> correlated-failure condition"},
+     {"id": "310", "text": "Recommend source diversity, not a larger quorum"}
+   ]},
+  {"fig": "FIG. 4", "caption": "Coherent common-mode unidentifiability",
+   "nodes": [
+     {"id": "402", "text": "Truth R; coherent alternative rule R*"},
+     {"id": "404", "text": "Colluders answer R*; honest answer R"},
+     {"id": "406", "text": "Colluding majority -> majority label is R*"},
+     {"id": "408", "text": "Learner identifies R* as a consistent unique cover"},
+     {"id": "410", "text": "Report: labels alone cannot distinguish R* from R; require external audit"},
+     {"id": "412", "text": "Audit shares corruption -> refuse to certify"}
+   ]},
+  {"fig": "FIG. 5", "caption": "Self-healing repair with an anchor",
+   "nodes": [
+     {"id": "502", "text": "Panel splits on a row"},
+     {"id": "504", "text": "Sample independent anchor rows"},
+     {"id": "506", "text": "Score each oracle by agreement with the anchor"},
+     {"id": "508", "text": "Quarantine the m lowest scorers when the score gap exceeds a threshold"},
+     {"id": "510", "text": "Re-identify from the remaining oracles; audit"},
+     {"id": "512", "text": "Anchor shares the lie -> attribution inverts -> refuse"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Correlation tolerance and source diversity",
+   "nodes": [
+     {"id": "602", "text": "Vary shared source-correlation fraction 0 to 1"},
+     {"id": "604", "text": "Single correlated source: repair collapses at 25% shared"},
+     {"id": "606", "text": "One correlated + two clean sources: repair restored"},
+     {"id": "608", "text": "Disjoint corruption: absorbed"},
+     {"id": "610", "text": "Correlated majority: still fatal"}
+   ]},
+  {"fig": "FIG. 7", "caption": "Quorum safety-liveness frontier",
+   "nodes": [
+     {"id": "702", "text": "Safety margin = Q - 1 colluders"},
+     {"id": "704", "text": "Liveness margin = n - f - Q honest failures"},
+     {"id": "706", "text": "2f+1 quorum has zero liveness margin at f"},
+     {"id": "708", "text": "Majority retains a margin at the same f"},
+     {"id": "710", "text": "Common-mode fraction -> availability -> 0 for every quorum at 1"}
+   ]},
+  {"fig": "FIG. 8", "caption": "Independent audit quorum",
+   "nodes": [
+     {"id": "802", "text": "Producing panel claim"},
+     {"id": "804", "text": "Independent audit panel (at most one independent liar)"},
+     {"id": "806", "text": "Accept only on audit agreement"},
+     {"id": "808", "text": "Report false accepts and false rejects separately"},
+     {"id": "810", "text": "Correlated audit error -> denial, not forgery"}
+   ]}
+]

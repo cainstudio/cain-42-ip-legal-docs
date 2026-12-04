@@ -1,0 +1,26 @@
+{
+  "note": "digests only; publisher attestation happens at publication",
+  "self_signed": false,
+  "sha256": {
+    "docs/ip/evolution11/E11_FAILURE_KNOWLEDGE.md": "1bf52e20c272451d8c7ab75185589d40b9859fe32a58500370362add0da06aab",
+    "docs/ip/evolution11/E11_TEST_MANIFEST.json": "4b39b02d3993d69cbb1a34c30c264126467adf2b837ff21d6e2e0e2dd5ddbe3c",
+    "docs/ip/evolution11/E11_TRUST_BOUNDARY_BASELINE.md": "0fbbc64e2991fcc18edb0a9e36185b09da0e81ba7854fc9261529a921ead20d1",
+    "docs/ip/evolution11/results/AUDIT_DELTA.json": "45187dbb221c8073b047eeea00e8e5db6c54877f9ebff6bf0036d155881f92f4",
+    "docs/ip/evolution11/results/AUDIT_RESULT_FULL.json": "36df35c1caccb592af7791427378fa10eb57ee0ed2ca9e25a39f8da812f954b6",
+    "docs/ip/evolution11/results/AUDIT_RESULT_NO_EXTERNAL_INPUTS.json": "a5e70101c939ee2b178d4da33ff22c89042a812a6a6129cc69a0cbcdb20c2aec",
+    "docs/ip/evolution11/results/AUDIT_RESULT_OPERATOR_PROVIDED_ROOT.json": "8ff86b5d02b041cb27c26db09d6b1a12065ee09ba297153e46cdfb57679fbea3",
+    "docs/ip/evolution11/results/COMPROMISE_DEMO.json": "7656658e378ac0f6260cfa092b117ce55735c61a85eee7d35466540a5a34bcfd",
+    "docs/ip/evolution11/results/CUSTOMER_WITNESS_EXPORT.json": "aa9c5dc7751c4120676967c12de1389e1c1923d376eecce424eb1ac785ed3e7e",
+    "docs/ip/evolution11/results/TRUST_ROOT_MANIFESTS.json": "4be4821b71056be38fbdc5a31399b91b20381a8837583467439082c5412ce00d",
+    "docs/ip/evolution11/results/WITNESSED_CHECKPOINTS.json": "796048b1e0dec0f61304126cac65bc692457b7896b3dafa78b364e62d1498dbb",
+    "platform-gateway/cain_external_trust.py": "c833829154fcd29a9e0fe9278ec82b3d3c04b3c442e2802e5a1eb1ef0a44c700",
+    "scripts/bench_external_trust.py": "40725f8e8e18a9533e5ab83a2ac8c060a61f3cfd2da6b20657c98eaee37a447c",
+    "scripts/build_evolution11_results.py": "3cd83c2f06520e5062a45ebba94ada8226373dddcaf93ba70d5b2ca3a9ba2f49",
+    "scripts/cain_audit.py": "99829abf275d2d366736208ca5bfaf05d1a33bf8d1ab011957d6337ea5a897c2",
+    "scripts/customer_witness.py": "57abb929f2ae400713cbf724db92abecf1dac75ad57bb9834090f0c019858e68",
+    "scripts/e11_audit_verify_offline.py": "380c6e2fef9f8e7ed3574200407d2536986f676659c7f9034f54831258dae379",
+    "scripts/public_claim_guard.py": "c662366726ee5052d4d542ded72c59ce64c272bc09be2fcbe20eee565f1ce3d8",
+    "sdk/python/src/cainstudio/contracts.py": "f86c529475dcdd0c5a3ba000a6fcf427c3337c35081788be15694fa4f370d304",
+    "tests/test_external_trust.py": "a2f5f8399a374a4d63c4a0dbb7d3cc1307a7fa5f90847ca262cbf3750dd7c282"
+  }
+}

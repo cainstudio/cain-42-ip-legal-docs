@@ -1,0 +1,382 @@
+{
+  "assurance_vector": {
+    "append_only_history": "VERIFIED",
+    "contract_integrity": "PARTIALLY_VERIFIED",
+    "event_truth": "NOT_VERIFIED",
+    "evidence_integrity": "VERIFIED",
+    "external_corroboration": "PARTIALLY_VERIFIED",
+    "governance_history": "PARTIALLY_VERIFIED",
+    "key_lifecycle": "VERIFIED",
+    "revocation_integrity": "PARTIALLY_VERIFIED",
+    "signatures": "PARTIALLY_VERIFIED",
+    "tenant_binding": "VERIFIED",
+    "trust_root_provenance": "VERIFIED",
+    "verification_independence": "PARTIALLY_VERIFIED"
+  },
+  "delta": {
+    "agents_added": [
+      "bob"
+    ],
+    "agents_removed": [],
+    "attestations_stale": "NOT_IN_PACK (E10 attestations are exported separately)",
+    "authority_changed": [],
+    "contracts_added": [
+      "ctr_36ededdaf4654adb31f0d6bbe6296ece"
+    ],
+    "contracts_changed": {
+      "ctr_370a57514840bff5622d47be8366aae5": [
+        "state"
+      ]
+    },
+    "contracts_missing": [],
+    "credential_changed": [],
+    "dependencies_changed": "NOT_IN_PACK",
+    "keys_changed": {
+      "contract_root": false,
+      "scitt_keys": false
+    },
+    "log": {
+      "append_only": "VERIFIED",
+      "from_size": 4,
+      "new_statements": 3,
+      "same_log": true,
+      "to_size": 7
+    },
+    "package_changed": [],
+    "requires_revalidation": [],
+    "revocations_added": [
+      "ctr_370a57514840bff5622d47be8366aae5"
+    ],
+    "runtime_changed": []
+  },
+  "failures": [],
+  "grants_authority": false,
+  "meaning": "integrity and consistency of recorded evidence under the stated trust roots; it does not prove that recorded events happened, and it is not a certification",
+  "notes": [
+    "signatures verified against keys carried in the pack (SELF_ASSERTED) for: contracts",
+    "corroborated by witnesses ['customer-witness-demo']: evidence confidence only, never authority; independence depends on who operates those witnesses, which this tool cannot know"
+  ],
+  "pack_verification": {
+    "contract_exports_verified": "2/2",
+    "contract_key_status": "SELF_ASSERTED",
+    "does_not_prove": "that the recorded events are true; only that the evidence was not altered or rewritten",
+    "ok": true,
+    "problems": [],
+    "schema": "cain.auditor_pack.verification.v1",
+    "scitt_append_only": "log log_52a5f38f46d78f11865524b1 only appended between sizes 4 and 7",
+    "scitt_complete_log": true,
+    "scitt_key_status": "PINNED",
+    "scitt_range": [
+      0,
+      7
+    ],
+    "scitt_receipts_verified": "7/7",
+    "scitt_tree_size": 7
+  },
+  "provenance_graph": {
+    "edges": [
+      {
+        "from": "event:scitt_08bb90f59d15832a0c1043d0a087fdec",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_08bb90f59d15832a0c1043d0a087fdec"
+      },
+      {
+        "from": "receipt:scitt_08bb90f59d15832a0c1043d0a087fdec",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_81681070e5d211a12a74ed0319420d70",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_81681070e5d211a12a74ed0319420d70"
+      },
+      {
+        "from": "receipt:scitt_81681070e5d211a12a74ed0319420d70",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_09ca27b55561abfdd6d43c71ca72c869",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_09ca27b55561abfdd6d43c71ca72c869"
+      },
+      {
+        "from": "receipt:scitt_09ca27b55561abfdd6d43c71ca72c869",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_be4f48294418689016674d05e2239227",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_be4f48294418689016674d05e2239227"
+      },
+      {
+        "from": "receipt:scitt_be4f48294418689016674d05e2239227",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_916b0282c2683f9a77b2eef2079967d4",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_916b0282c2683f9a77b2eef2079967d4"
+      },
+      {
+        "from": "receipt:scitt_916b0282c2683f9a77b2eef2079967d4",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_16c9b1e568d35803b5eea729865bb3c1",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_16c9b1e568d35803b5eea729865bb3c1"
+      },
+      {
+        "from": "receipt:scitt_16c9b1e568d35803b5eea729865bb3c1",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "event:scitt_d31665b5fdafc39ef48ee48b829019da",
+        "rel": "recorded_as",
+        "to": "receipt:scitt_d31665b5fdafc39ef48ee48b829019da"
+      },
+      {
+        "from": "receipt:scitt_d31665b5fdafc39ef48ee48b829019da",
+        "rel": "included_in",
+        "to": "checkpoint:log_52a5f38f46d78f11865524b1:7"
+      },
+      {
+        "from": "checkpoint:log_52a5f38f46d78f11865524b1:7",
+        "rel": "bound_to_tenant_by",
+        "to": "witnessed:2"
+      },
+      {
+        "from": "witnessed:1",
+        "rel": "cosigned_by",
+        "to": "cosignature:customer-witness-demo:1"
+      },
+      {
+        "from": "witnessed:2",
+        "rel": "cosigned_by",
+        "to": "cosignature:customer-witness-demo:2"
+      },
+      {
+        "from": "identity:alice",
+        "rel": "subject_of",
+        "to": "contract:ctr_370a57514840bff5622d47be8366aae5"
+      },
+      {
+        "from": "contract:ctr_370a57514840bff5622d47be8366aae5",
+        "rel": "decided",
+        "to": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:0"
+      },
+      {
+        "from": "authority:9b68541376ede1c7",
+        "rel": "authorized_by",
+        "to": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:0"
+      },
+      {
+        "from": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:0",
+        "rel": "bound",
+        "to": "binding:64fe156f49a591d8"
+      },
+      {
+        "from": "contract:ctr_370a57514840bff5622d47be8366aae5",
+        "rel": "decided",
+        "to": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:1"
+      },
+      {
+        "from": "identity:bob",
+        "rel": "subject_of",
+        "to": "contract:ctr_36ededdaf4654adb31f0d6bbe6296ece"
+      }
+    ],
+    "nodes": [
+      {
+        "digest": "a6e921185280f1ea0271283d6e565425f7fe1853262b4b34231c022ec2b69538",
+        "id": "checkpoint:log_52a5f38f46d78f11865524b1:7",
+        "kind": "CHECKPOINT",
+        "signed": true,
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "e9f74e715a1806aa651489dcf176e77013b3c851dbc114cc9c24f2fe9d411d65",
+        "id": "event:scitt_08bb90f59d15832a0c1043d0a087fdec",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.045265
+      },
+      {
+        "id": "receipt:scitt_08bb90f59d15832a0c1043d0a087fdec",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "0b549edd218c251f511934cc2f3bc5c7f4780e27af6b8ab4ae8d92cd94121b4a",
+        "id": "event:scitt_81681070e5d211a12a74ed0319420d70",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.0486434
+      },
+      {
+        "id": "receipt:scitt_81681070e5d211a12a74ed0319420d70",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "38f38fbef725fffb9fa39683d9e50f05ca8c61130c2da2322f9e9021007a2abf",
+        "id": "event:scitt_09ca27b55561abfdd6d43c71ca72c869",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.0517213
+      },
+      {
+        "id": "receipt:scitt_09ca27b55561abfdd6d43c71ca72c869",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "6867a9ad5ed5490cad237e5a82ff1c3f3a6858a7ec42be49b40b12a65911dcd7",
+        "id": "event:scitt_be4f48294418689016674d05e2239227",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.0546117
+      },
+      {
+        "id": "receipt:scitt_be4f48294418689016674d05e2239227",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "e9f74e715a1806aa651489dcf176e77013b3c851dbc114cc9c24f2fe9d411d65",
+        "id": "event:scitt_916b0282c2683f9a77b2eef2079967d4",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.106177
+      },
+      {
+        "id": "receipt:scitt_916b0282c2683f9a77b2eef2079967d4",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "0b549edd218c251f511934cc2f3bc5c7f4780e27af6b8ab4ae8d92cd94121b4a",
+        "id": "event:scitt_16c9b1e568d35803b5eea729865bb3c1",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.1087165
+      },
+      {
+        "id": "receipt:scitt_16c9b1e568d35803b5eea729865bb3c1",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "38f38fbef725fffb9fa39683d9e50f05ca8c61130c2da2322f9e9021007a2abf",
+        "id": "event:scitt_d31665b5fdafc39ef48ee48b829019da",
+        "kind": "EVENT",
+        "status": "EVENT_TRUTH_NOT_VERIFIED",
+        "timestamp": 1791138289.111916
+      },
+      {
+        "id": "receipt:scitt_d31665b5fdafc39ef48ee48b829019da",
+        "kind": "RECEIPT",
+        "status": "INTEGRITY_VERIFIED"
+      },
+      {
+        "digest": "c35246b95929e087bd3ce08569c58abe579a7ec32e40c69c4b43c67625214ccb",
+        "id": "witnessed:1",
+        "kind": "WITNESSED_CHECKPOINT",
+        "status": "SIGNED_BY_OPERATOR",
+        "timestamp": 1790000060000
+      },
+      {
+        "digest": "cfc75de9ff63668679bcfd8eb57b03b8cd73deb316c56afb54478f6c9b88fd4c",
+        "id": "witnessed:2",
+        "kind": "WITNESSED_CHECKPOINT",
+        "status": "SIGNED_BY_OPERATOR",
+        "timestamp": 1790000120001
+      },
+      {
+        "id": "cosignature:customer-witness-demo:1",
+        "kind": "WITNESS_COSIGNATURE",
+        "status": "CORROBORATION",
+        "timestamp": 1790000060000
+      },
+      {
+        "id": "cosignature:customer-witness-demo:2",
+        "kind": "WITNESS_COSIGNATURE",
+        "status": "CORROBORATION",
+        "timestamp": 1790000120001
+      },
+      {
+        "digest": "6f96dfc16726688dbdb554bcc6b03fab2bd2c3165df610e5b19cab03de932a36",
+        "id": "contract:ctr_370a57514840bff5622d47be8366aae5",
+        "kind": "CONTRACT",
+        "state": "REVOKED",
+        "status": "INTEGRITY_VERIFIED_IF_PACK_CLEAN"
+      },
+      {
+        "digest": "oZYZWu+/tI3QHGTE4mNlyvnO4s+lMHCIfSV2CgmqKCk=",
+        "id": "identity:alice",
+        "kind": "IDENTITY",
+        "status": "AS_RECORDED"
+      },
+      {
+        "decision": "ALLOW",
+        "id": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:0",
+        "kind": "DECISION",
+        "reason": "OK",
+        "status": "REPLAYED_BY_VERIFIER",
+        "timestamp": 1790000000000
+      },
+      {
+        "digest": "9b68541376ede1c755c2179195c8ff8e1a1c4f6d5096e241951f96d70d304259",
+        "id": "authority:9b68541376ede1c7",
+        "kind": "AUTHORITY",
+        "status": "AS_RECORDED"
+      },
+      {
+        "digest": "64fe156f49a591d8772e91f1af422f39fd0ff65747b0e1625c00b7a0d095dc80",
+        "id": "binding:64fe156f49a591d8",
+        "kind": "EXECUTION_BINDING",
+        "status": "INTEGRITY_VERIFIED_IF_PACK_CLEAN"
+      },
+      {
+        "decision": null,
+        "id": "decision:contract:ctr_370a57514840bff5622d47be8366aae5:1",
+        "kind": "DECISION",
+        "reason": null,
+        "status": "REPLAYED_BY_VERIFIER",
+        "timestamp": null
+      },
+      {
+        "digest": "ea722b1e568aefd8bd1bbfd285e5d0aadcd0a95f3a537cdd433ac0949b9d1bd3",
+        "id": "contract:ctr_36ededdaf4654adb31f0d6bbe6296ece",
+        "kind": "CONTRACT",
+        "state": "ACTIVE",
+        "status": "INTEGRITY_VERIFIED_IF_PACK_CLEAN"
+      },
+      {
+        "digest": "l6mz2SnIV9LR13u2aqdebv5FfLOJpYASe/gWTWysRjo=",
+        "id": "identity:bob",
+        "kind": "IDENTITY",
+        "status": "AS_RECORDED"
+      }
+    ],
+    "note": "edges are digest links verified by this tool; EVENT nodes are never marked true"
+  },
+  "schema": "cain.audit_result/1",
+  "statuses": [
+    "INDEPENDENTLY_CORROBORATED",
+    "NOT_VERIFIED_EVENT_TRUTH",
+    "TRUST_ROOT_EXTERNALLY_PINNED",
+    "VERIFIED_APPEND_ONLY_HISTORY",
+    "VERIFIED_CONTRACT_INTEGRITY",
+    "VERIFIED_GOVERNANCE_HISTORY",
+    "VERIFIED_INTEGRITY",
+    "VERIFIED_SIGNATURES",
+    "VERIFIED_TENANT_BINDING"
+  ],
+  "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d"
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "cain.ip_value_model.v1",
+ "date": "2026-10-04",
+ "currency": "USD",
+ "rate_assumption": "loaded senior engineer $120-150/h; ranges are conservative / realistic / high",
+ "principle": "dimensions are reported separately and never summed into a valuation",
+ "ecosystem_before_e1": {
+  "engineering_replacement_cost": [250000, 450000, 800000],
+  "technical_asset_value": [50000, 175000, 500000],
+  "source": "docs/audits/value-2026-10-02/ and docs/valuation/CAIN42_VALUATION_MODEL.md (2026-10-02); not recomputed"
+ },
+ "evolution_1_delta": {
+  "senior_hours_to_reproduce": [180, 260, 400],
+  "engineering_replacement_cost": [20000, 35000, 60000],
+  "technical_asset_value": [5000, 15000, 30000],
+  "reasoning": "known primitives, not deployed, no users; value is leverage across 4 products and pilot evidence"
+ },
+ "assets": [
+  {"asset": "Governance Contract Fabric (E1)", "status": "TESTED + REPRODUCIBLE, not deployed",
+   "replacement_h": [180, 260, 400], "research": "low", "integration": "medium (4 engines)", "verification": "high (clean-room differential, replay)",
+   "security_hardening": "medium (23 attack classes, 1 race found+fixed)", "deployment": "none yet", "specialized_knowledge": "low-medium",
+   "reproduction_friction": "low-medium (weeks)", "differentiation": "low-medium (Mandato/AP2 prior art)", "strategic_utility": "high for the 30-day pilot story"},
+  {"asset": "RIG v3", "status": "TESTED + DEPLOYED", "replacement_h": [90, 120, 200], "reproduction_friction": "low", "differentiation": "low", "strategic_utility": "high (sale-ready)"},
+  {"asset": "SCITT v3", "status": "TESTED + DEPLOYED", "replacement_h": [90, 125, 200], "reproduction_friction": "low", "differentiation": "low", "strategic_utility": "high (auditor story)"},
+  {"asset": "OpenShell", "status": "TESTED + DEPLOYED", "replacement_h": [110, 150, 260], "reproduction_friction": "low-medium", "differentiation": "low", "strategic_utility": "high"},
+  {"asset": "MemVault v3", "status": "TESTED", "replacement_h": [100, 130, 220], "reproduction_friction": "medium (measured benchmark)", "differentiation": "low", "strategic_utility": "medium-high"},
+  {"asset": "16 other Frontier engines", "status": "IMPLEMENTED / SIMULATED / EMULATED", "replacement_h": [430, 680, 1300], "reproduction_friction": "low", "differentiation": "none", "strategic_utility": "low (outside the 30-day focus)"},
+  {"asset": "PBFT decision path + multi-region cluster", "status": "DEPLOYED", "replacement_h": [800, 1400, 2500], "reproduction_friction": "medium-high (specialist)", "differentiation": "medium", "strategic_utility": "medium (latency cost)"},
+  {"asset": "Evidence history (bundles since 2026-09-21)", "status": "DEPLOYED", "replacement_h": null, "reproduction_friction": "time-bound: cannot be back-dated", "differentiation": "medium", "strategic_utility": "medium"}
+ ],
+ "commercial_platform_potential": "UNKNOWN: $96 lifetime revenue, 1 subscriber (owner report 2026-09-27); depends on the 30-day pilots",
+ "ip_portfolio_potential": "UNKNOWN until counsel review; candidates 5, 3, 1 in CAIN_IP_FORENSIC_MASTER_AUDIT.md section 7",
+ "enterprise_switching_cost_potential": "LOW today (no customers); rises with stored contract/receipt history",
+ "strategic_acquisition_potential": "acqui-hire range per 2026-10-02 team revaluation; not recomputed",
+ "company_valuation": "NOT INFERABLE FROM CODE",
+ "before_after": {
+  "engineering_effort_h_frontier_plus_shared": [[1370, 1940, 3300], [1550, 2200, 3700]],
+  "technical_complexity": ["20 independent engines, 1 shared helper", "+1 shared layer binding 4 engines, 12 invariants"],
+  "integration_depth": ["0 cross-product bindings", "4"],
+  "security_depth": ["per-product tests", "+23 cross-cutting attack classes"],
+  "verification_depth": ["1 zero-import verifier (SCITT)", "2, plus 400-case differential"],
+  "reproduction_friction": ["weeks per product", "unchanged order of magnitude"],
+  "enterprise_usefulness": ["4 separate APIs", "one contract a buyer and auditor can read; still not routed"],
+  "cross_product_leverage": ["none", "one format, one verifier, four products"],
+  "ip_candidates_for_counsel": [2, 6]
+ }
+}

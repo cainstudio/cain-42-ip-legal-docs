@@ -1,0 +1,11 @@
+{
+  "grants_authority": false,
+  "head": {
+    "count": 0,
+    "head": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "meaning": "no stored counterexample reproduces; this is not a security certification",
+  "problems": [],
+  "replayed": [],
+  "verdict": "PASS_REGRESSION_MEMORY"
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "cain42.provisional_filing_manifest.v1",
+  "generated_at": "2026-11-27T01:31:00+00:00",
+  "filing_status": "UNFILED",
+  "note": "Specifications strengthened 2026-10-07 (Further Embodiments) and updated with KNOWN PRIOR ART (duty of candor) after the prior-art search in docs/ip/PRIOR_ART_SEARCH_2026-10-07.md. PDFs regenerated. Nothing has been filed. PP-05, PP-06 and PP-07 added 2026-11-27 (drafted from the E-series evidence; not reviewed by counsel; nothing has been filed).",
+  "fee_estimate_micro_usd_per_application": 65,
+  "packets": {
+    "PP-01": {
+      "title": "Quorum-committed authorization snapshots for low-latency Byzantine-fault-tolerant authorization of autonomous-agent actions",
+      "status": "UNFILED",
+      "files": {
+        "SPECIFICATION.md": {
+          "bytes": 25490,
+          "sha256": "2d932f719f36cebcfcfe67dc321d8dc317f9df55f0deca541f8487e453fcb9d2"
+        },
+        "PP-01_specification.pdf": {
+          "bytes": 63306,
+          "sha256": "cb8d3021a6c61e70ae6566a2fbdf8cb1d9318e6ec9939d5279d0534ae270c682"
+        },
+        "PP-01_drawings.pdf": {
+          "bytes": 32926,
+          "sha256": "691a2804f60718b875b7aec6b978ab690abe253c024620a1d8bc4c96375090c7"
+        }
+      }
+    },
+    "PP-02": {
+      "title": "Monotonic goal-attenuation lattice for authorizing actions of autonomous agents against an owner-signed mission",
+      "status": "UNFILED",
+      "files": {
+        "SPECIFICATION.md": {
+          "bytes": 21691,
+          "sha256": "b15882e8f6b7fbba1efbc306bddc72b3ca813be2d593c346a599ce658567b556"
+        },
+        "PP-02_specification.pdf": {
+          "bytes": 60558,
+          "sha256": "8077941292138fe1d9ee392e244a17006f918440322a0ef0d0ae5ab2187193d3"
+        },
+        "PP-02_drawings.pdf": {
+          "bytes": 33479,
+          "sha256": "b347dff0a36da2497678b3de579c9f653bf6fe0acae20180b81ebc8de2854feb"
+        }
+      }
+    },
+    "PP-03": {
+      "title": "Byzantine-replicated programmable governance of autonomous software agents with replica-executed static safety analysis",
+      "status": "UNFILED",
+      "files": {
+        "SPECIFICATION.md": {
+          "bytes": 38848,
+          "sha256": "25824a0a875ab5bf870a7d6f75d1ac924ef814b74b9c6f68324d8dd921853287"
+        },
+        "PP-03_specification.pdf": {
+          "bytes": 86807,
+          "sha256": "e056ef182f6dfee4cb770d0d3a7eafbfdc0cb711d27698e9850a4feb5c9bc75c"
+        },
+        "PP-03_drawings.pdf": {
+          "bytes": 33856,
+          "sha256": "a1394d953a0531f295da4abfadeae32a3942932f28a089c280618cdc80f16307"
+        }
+      }
+    },
+    "PP-04": {
+      "title": "Quorum-authorized, scope-narrowed kernel execution with kernel-observation receipts",
+      "status": "UNFILED",
+      "files": {
+        "SPECIFICATION.md": {
+          "bytes": 22180,
+          "sha256": "195734b31e45e28e02451d8157fdf56fcb274df13b15099ac2bd97e8d30c6b08"
+        },
+        "PP-04_specification.pdf": {
+          "bytes": 60980,
+          "sha256": "fec63bb2152078a27ead36e0687f4cb0404a70a5297e8e32013fc01745c9c0d3"
+        },
+        "PP-04_drawings.pdf": {
+          "bytes": 32440,
+          "sha256": "171da1e95abf834a09e788051b193f064a773d69556e4ece5fef816292139cdf"
+        }
+      }
+    },
+    "PP-05": {
+      "title": "Governed shared-memory fabric for autonomous agents with an authority firewall and verifiable cross-domain disclosure",
+      "status": "UNFILED",
+      "note": "Drafted 2026-11-27 from the reference implementation; not reviewed by counsel; not filed.",
+      "files": {
+        "PP-05_drawings.pdf": {
+          "bytes": 38405,
+          "sha256": "ab975899f38f326f490e8bbe51e47a15cc6b7a7f17d7d2bf84441b88bf432696"
+        },
+        "PP-05_specification.pdf": {
+          "bytes": 65964,
+          "sha256": "4aa5adee3618cc30fc47e694f1b2d2e147f2ed78156fe2f630a011d523ee5a48"
+        },
+        "SPECIFICATION.md": {
+          "bytes": 25081,
+          "sha256": "fb977e58ff4539f6bd97c57b155b60eff9c8a39a3085097c0296b6ac98e560e5"
+        }
+      }
+    },
+    "PP-06": {
+      "title": "Numbered, single-use authorization receipts with a shared nonce ledger and time-boxed revocation lift",
+      "status": "UNFILED",
+      "note": "Drafted 2026-11-27 from the reference implementation; not reviewed by counsel; not filed.",
+      "files": {
+        "PP-06_drawings.pdf": {
+          "bytes": 37256,
+          "sha256": "10010eccc6fad3c78933482e281b200e939f27fcc6a72d18b802c424c337dbad"
+        },
+        "PP-06_specification.pdf": {
+          "bytes": 64956,
+          "sha256": "a2036db823f23d2be770544ae4b47dbf40d84c58ade64daff53f6a67822ed3a1"
+        },
+        "SPECIFICATION.md": {
+          "bytes": 25159,
+          "sha256": "e01efd2e1c57df6b14644becf32bab2d9df7ef46c0d8e9d30653e05393a6a15f"
+        }
+      }
+    },
+    "PP-07": {
+      "title": "Byzantine collective correctness: independence measurement, quorum law, common-mode detection and self-healing repair",
+      "status": "UNFILED",
+      "note": "Drafted 2026-11-27 from the reference implementation; not reviewed by counsel; not filed.",
+      "files": {
+        "PP-07_drawings.pdf": {
+          "bytes": 36318,
+          "sha256": "0161cc7aec5a42497b8f664c2fe2dfa5fab81d3d827cc578c2809ed13f043b81"
+        },
+        "PP-07_specification.pdf": {
+          "bytes": 63855,
+          "sha256": "d738f2318d5c7a629ddf935a2117391c1d7d420fdd03f82811dab328a9a1a23b"
+        },
+        "SPECIFICATION.md": {
+          "bytes": 23503,
+          "sha256": "3b08cfdee60b7369caa1dae51f57e801b6728cd4c1a5da61b594afe5f8f404f2"
+        }
+      }
+    }
+  }
+}

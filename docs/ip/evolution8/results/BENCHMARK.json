@@ -1,0 +1,61 @@
+{
+ "host": {
+  "cpu_count": 4,
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "load_avg_1m": 13.74,
+  "load_avg_1m_at_memo_run": 34.42
+ },
+ "scope": "single host, single process, in-memory; no network, no cluster",
+ "example_3_policies": {
+  "compile_with_equivalence": {
+   "n": 20,
+   "p50_ms": 1304.41,
+   "p95_ms": 1928.43,
+   "max_ms": 1988.24
+  },
+  "compile_no_equivalence": {
+   "n": 50,
+   "p50_ms": 1.83,
+   "p95_ms": 2.3,
+   "max_ms": 3.45
+  },
+  "verify_package_recompiles": {
+   "n": 20,
+   "p50_ms": 1227.5,
+   "p95_ms": 2369.32,
+   "max_ms": 2488.86
+  },
+  "cleanroom_verify": {
+   "n": 50,
+   "p50_ms": 1.61,
+   "p95_ms": 2.21,
+   "max_ms": 2.96
+  },
+  "verify_package_memo_cold_ms": 1365.84,
+  "verify_package_memo_warm": {
+   "n": 200,
+   "p50_ms": 1.092,
+   "p95_ms": 1.742
+  }
+ },
+ "memory_read_64_policies": {
+  "compile_with_equivalence": {
+   "n": 5,
+   "p50_ms": 27.02,
+   "p95_ms": 28.98,
+   "max_ms": 29.32
+  },
+  "cleanroom_verify": {
+   "n": 10,
+   "p50_ms": 26.82,
+   "p95_ms": 30.99,
+   "max_ms": 32.65
+  }
+ },
+ "package_bytes": {
+  "example": 6278,
+  "64_policies": 97983
+ },
+ "note": "verify_package originally recompiled every time (p50 1.2 s, dominated by the exec equivalence corpus); now memoized by source digest. Host was heavily loaded by other sessions (load avg in host fields)."
+}

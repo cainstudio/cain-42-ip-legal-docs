@@ -1,0 +1,73 @@
+{
+  "note": "demo root generated for this run; not the production root",
+  "v1": {
+    "distribution": "CAIN_PROVIDED",
+    "issued_at_ms": 1790000000000,
+    "issuer": "cain-e11/1.0.0",
+    "keys": [
+      {
+        "alg": "Ed25519",
+        "environment": "production",
+        "key_id": "47596c3bdcd158d4",
+        "not_after_ms": 1792592000000,
+        "not_before_ms": 1789999999999,
+        "public_key_b64": "rMPBR32CF/ZFI72CYqqR/SSWpJTLbmIZR6R6AMfCz60=",
+        "purpose": "checkpoint-signing",
+        "state": "ACTIVE",
+        "state_changed_at_ms": null,
+        "tenant": "*"
+      }
+    ],
+    "manifest_digest": "aaf2154549fa6f1051fa590d1f8c53621d9ef146afa874c402b589257396f85d",
+    "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "root": {
+      "alg": "Ed25519",
+      "key_id": "1f00f5bc203294e7",
+      "public_key_b64": "kG9UME22UXidZlEmncbocxyJocxiomd98ID9r5NnQxI="
+    },
+    "root_signature_b64": "fxZtN8a2AE5dyBaqgyADgU2mxDjuWTno9XcrJZU8y7w8uQ+3LKGgfnSq4CH91g85gL1FAFNcg9fasN2I5/NSCA==",
+    "schema": "cain.trust_root.manifest/1",
+    "version": 1
+  },
+  "v3_after_rotation": {
+    "distribution": "CAIN_PROVIDED",
+    "issued_at_ms": 1790000060001,
+    "issuer": "cain-e11/1.0.0",
+    "keys": [
+      {
+        "alg": "Ed25519",
+        "environment": "production",
+        "key_id": "2e95abe63bfba452",
+        "not_after_ms": 1792592000000,
+        "not_before_ms": 1789999999999,
+        "public_key_b64": "8CNrOZODz8HiQeJ9HtxXSdJ8CD3GlIiJTYhGyFqlffE=",
+        "purpose": "checkpoint-signing",
+        "state": "ACTIVE",
+        "state_changed_at_ms": null,
+        "tenant": "*"
+      },
+      {
+        "alg": "Ed25519",
+        "environment": "production",
+        "key_id": "47596c3bdcd158d4",
+        "not_after_ms": 1792592000000,
+        "not_before_ms": 1789999999999,
+        "public_key_b64": "rMPBR32CF/ZFI72CYqqR/SSWpJTLbmIZR6R6AMfCz60=",
+        "purpose": "checkpoint-signing",
+        "state": "RETIRED",
+        "state_changed_at_ms": 1790000060001,
+        "tenant": "*"
+      }
+    ],
+    "manifest_digest": "2bbcc35164d3c51f758253c860dbc99facf296f294ce83fdbdec6ec53a82b5c7",
+    "previous_digest": "01d395c2593e83ae0750f5c47f17ce576be463d36bfa6f7df655a4e70e23d3d8",
+    "root": {
+      "alg": "Ed25519",
+      "key_id": "1f00f5bc203294e7",
+      "public_key_b64": "kG9UME22UXidZlEmncbocxyJocxiomd98ID9r5NnQxI="
+    },
+    "root_signature_b64": "cygIJgk782SCVaCkt+A/TI7IPwqH60MoHkyCpZdLx1qWLAQJbRkYRV1BdXAt+AZW56flh4Np4AiNBJI6EUuEBg==",
+    "schema": "cain.trust_root.manifest/1",
+    "version": 3
+  }
+}

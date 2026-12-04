@@ -1,0 +1,58 @@
+[
+  {"fig": "FIG. 1", "caption": "System overview",
+   "nodes": [
+     {"id": "102", "text": "Autonomous agents: proposed action (tenant, principal, agent, service, path)"},
+     {"id": "104", "text": "Gateway decision pipeline (live stages + consensus stage)",
+      "side": ["108  Snapshot store (copy-on-write map + shared durable DB: grants, revocation epochs, snapshots, anchors)",
+               "106  Governance control plane (leader by DB lease): commit, reconcile, anchor"]},
+     {"id": "110", "text": "BFT replica group, N = 3f+1, quorum certificates of 2f+1 signatures (pinned membership)"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Committing and publishing an authorization snapshot",
+   "nodes": [
+     {"id": "202", "text": "Grant (owner or learned): tenant, principal, agent, explicit capabilities, TTL, generation"},
+     {"id": "204", "text": "Build snapshot: capabilities, identity fingerprint, capability epoch, revocation epoch, window"},
+     {"id": "206", "text": "Ordering operation = snapshot hash + non-identifying fields only"},
+     {"id": "208", "text": "Order through BFT group (timeout, circuit breaker)", "side": ["breaker open -> no new authority"]},
+     {"id": "210", "text": "Verify QC offline: pinned keys, >= 2f+1, digest of exact ordering request", "side": ["fail -> not published"]},
+     {"id": "212", "text": "Persist commit + snapshot; atomic copy-on-write publish"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Fast-path check (any branch not a full match is a MISS, never ALLOW or DENY)",
+   "nodes": [
+     {"id": "302", "text": "Clean path", "side": ["unclean -> MISS"]},
+     {"id": "304", "text": "Published snapshot for (tenant, principal, agent)?", "side": ["none -> MISS"]},
+     {"id": "306", "text": "Recomputed hash == published == committed", "side": ["else -> MISS (corrupted)"]},
+     {"id": "308", "text": "Certificate hash present, sequence >= 1", "side": ["else -> MISS"]},
+     {"id": "310", "text": "Clock sane; not expired", "side": ["else -> MISS"]},
+     {"id": "312", "text": "Tenant / principal / agent match", "side": ["else -> MISS"]},
+     {"id": "314", "text": "Snapshot revocation epoch >= durable epoch (shared DB)", "side": ["else -> MISS (revoked)"]},
+     {"id": "316", "text": "Recomputed identity fingerprint matches", "side": ["else -> MISS (stale identity)"]},
+     {"id": "318", "text": "Capability covers exact (service, path)", "side": ["else -> MISS"]},
+     {"id": "320", "text": "AUTHORIZED (no consensus round)"}
+   ]},
+  {"fig": "FIG. 4", "caption": "Decision pipeline with asymmetric consensus stage",
+   "nodes": [
+     {"id": "402", "text": "Live stages (identity ... approval) -> preliminary verdict (unanswered enforcing stage = BLOCKED)"},
+     {"id": "404", "text": "Preliminary ALLOWED -> fast path", "side": ["hit -> consensus satisfied by snapshot QC; queue anchor leaf"]},
+     {"id": "406", "text": "Miss -> per-action consensus round on decision commitment; verify QC"},
+     {"id": "408", "text": "Non-permit (BLOCKED / REQUIRE_APPROVAL) -> reply now, order after reply (append-only record)"},
+     {"id": "410", "text": "Permit resting on deferred / missing / unverifiable order", "side": ["-> forced BLOCKED (fail closed)"]},
+     {"id": "412", "text": "Later stages (egress, tool args, artifacts, mission) may only add denials"}
+   ]},
+  {"fig": "FIG. 5", "caption": "Anchoring decision commitments and verifying a fast-path decision",
+   "nodes": [
+     {"id": "500", "text": "Batch leaves (decision id, commitment, snapshot hash) -> RFC 6962 root -> order root via BFT"},
+     {"id": "502", "text": "Verifier: recompute commitment from stored record", "side": ["mismatch -> not anchored"]},
+     {"id": "504", "text": "RFC 6962 inclusion proof of leaf in anchored root", "side": ["fail / pending -> not anchored"]},
+     {"id": "506", "text": "Verify anchor QC against pinned membership", "side": ["fail -> not anchored"]},
+     {"id": "508", "text": "Verify snapshot QC against pinned membership -> ANCHORED", "side": ["fail -> not anchored"]}
+   ]},
+  {"fig": "FIG. 6", "caption": "Reconciliation and revocation",
+   "nodes": [
+     {"id": "600", "text": "Revoke grant: mark revoked; bump tenant revocation epoch in shared DB; drop snapshot (local, immediate)"},
+     {"id": "602", "text": "Reconciler: desired (grants) vs actual (published); record drift"},
+     {"id": "604", "text": "Drop snapshots no longer granted (tightening, local)"},
+     {"id": "606", "text": "Re-commit missing / changed / identity-changed / revoked / half-elapsed via quorum"},
+     {"id": "608", "text": "Failed non-renewal commit", "side": ["-> withdraw stale authority"]},
+     {"id": "610", "text": "hash(actual) == hash(desired) -> CONVERGED, else DIVERGED"}
+   ]}
+]

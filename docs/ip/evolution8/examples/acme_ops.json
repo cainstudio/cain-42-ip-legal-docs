@@ -1,0 +1,20 @@
+{
+  "language": "cain.gov.source/1",
+  "tenant": "tenant-a",
+  "namespace": "acme.ops",
+  "valid_until_ms": 1790086400000,
+  "policies": [
+    {"id": "shell_base", "abstract": true, "product": "openshell", "kind": "exec", "resource": "/srv/app",
+     "max_uses": 5, "ttl_s": 600, "authority": {"from": "rig"},
+     "when": [{"argv0_in": ["ls", "cat", "echo", "grep"]}, {"max_timeout_s": 30}, {"cwd_under": ["/srv/app"]}]},
+    {"id": "alice_logs", "extends": "shell_base", "subject": "alice", "resource": "/srv/app/logs",
+     "purpose": "read application logs", "max_uses": 3,
+     "when": [{"argv0_in": ["cat", "grep", "rm"]}, {"max_argc": 4}, {"utc_hour_window": [0, 24]}]},
+    {"id": "alice_notes", "subject": "alice", "product": "memvault", "kind": "memory_write",
+     "resource": "memvault/ns/alice", "purpose": "store run notes", "max_uses": 10, "ttl_s": 300,
+     "when": [{"namespace_in": ["alice", "shared"]}, {"source_type_in": ["user", "tool"]}, {"max_content_bytes": 4096}]},
+    {"id": "alice_evidence", "subject": "alice", "product": "scitt", "kind": "evidence_register",
+     "resource": "scitt/application/cain-run+json", "purpose": "register run evidence", "ttl_s": 120,
+     "when": [{"payload_type_in": ["application/cain-run+json"]}]}
+  ]
+}

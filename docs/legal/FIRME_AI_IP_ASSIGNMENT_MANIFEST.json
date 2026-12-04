@@ -1,0 +1,108 @@
+{
+  "schema": "firme_ai.ip_assignment_manifest.v1",
+  "assignee": "FIRME AI CORPORATION (California corporation), SOS document/payment No. B20260464845",
+  "assignor": "Vincent Noriega",
+  "instrument": "Technology Assignment Agreement + Exhibit A (docs/legal/)",
+  "generated_utc": "2026-10-16T17:40:09.652797+00:00",
+  "git": {
+    "head": "b3e4e6c441df60c709bafd4dc5527b5f21e234c8",
+    "head_date": "2026-10-16T17:09:18Z",
+    "commits": "1607",
+    "branch": "ironclad-prompt8-qualification"
+  },
+  "asset_groups": {
+    "hosted_pipeline": [
+      {
+        "path": "platform-gateway",
+        "exists": true,
+        "files": 11998
+      }
+    ],
+    "runtime_core": [
+      {
+        "path": "cain",
+        "exists": true,
+        "files": 1365
+      },
+      {
+        "path": "cain45",
+        "exists": true,
+        "files": 128
+      },
+      {
+        "path": "clawx",
+        "exists": true,
+        "files": 275
+      }
+    ],
+    "mcp_gateway": [
+      {
+        "path": "cain/mcp_proxy.py",
+        "exists": true,
+        "files": 1
+      }
+    ],
+    "sdk": [
+      {
+        "path": "cainstudio",
+        "exists": true,
+        "files": 34
+      }
+    ],
+    "cleanroom_verifiers": [
+      {
+        "path": "verify_offline.py",
+        "exists": false,
+        "files": 0
+      }
+    ],
+    "documentation": [
+      {
+        "path": "docs",
+        "exists": true,
+        "files": 1152
+      }
+    ],
+    "evidence": [
+      {
+        "path": "artifacts",
+        "exists": true,
+        "files": 2730
+      }
+    ],
+    "tests": [
+      {
+        "path": "tests",
+        "exists": true,
+        "files": 1087
+      }
+    ],
+    "scripts": [
+      {
+        "path": "scripts",
+        "exists": true,
+        "files": 1243
+      }
+    ],
+    "deploy": [
+      {
+        "path": "deploy",
+        "exists": true,
+        "files": 105
+      }
+    ],
+    "site": [
+      {
+        "path": "clawx-site",
+        "exists": true,
+        "files": 9011
+      }
+    ]
+  },
+  "excluded": [
+    "third-party open-source dependencies",
+    "customer data",
+    "assignor general skills"
+  ],
+  "note": "Reference snapshot only; the binding transfer is the signed Technology Assignment Agreement."
+}

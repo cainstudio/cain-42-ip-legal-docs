@@ -1,0 +1,91 @@
+{
+  "bench": "e16_bench_four",
+  "measured_at": "2026-10-04T18:57:06Z",
+  "host": {
+    "python": "3.14.4",
+    "cpus": 4,
+    "loadavg_start": [
+      61.1,
+      55.6,
+      42.1
+    ],
+    "loadavg_end": [
+      45.9,
+      53.9,
+      45.1
+    ]
+  },
+  "scope": "in-process engine calls on fresh SQLite files; excludes HTTP, auth, tenancy, network, consensus",
+  "results": {
+    "rig.mint": {
+      "n": 300,
+      "p50_ms": 8.521,
+      "p95_ms": 102.367,
+      "p99_ms": 175.164,
+      "mean_ms": 23.414
+    },
+    "rig.consume_with_pop": {
+      "n": 300,
+      "p50_ms": 17.974,
+      "p95_ms": 193.242,
+      "p99_ms": 538.161,
+      "mean_ms": 46.727
+    },
+    "openshell.check_exec": {
+      "n": 300,
+      "p50_ms": 8.677,
+      "p95_ms": 124.035,
+      "p99_ms": 275.028,
+      "mean_ms": 29.09
+    },
+    "openshell.check_file": {
+      "n": 300,
+      "p50_ms": 4.211,
+      "p95_ms": 157.299,
+      "p99_ms": 313.589,
+      "mean_ms": 31.602
+    },
+    "openshell.execute_real_child": {
+      "n": 30,
+      "p50_ms": 3444.672,
+      "p95_ms": 6108.053,
+      "p99_ms": 10332.507,
+      "mean_ms": 3570.695
+    },
+    "memvault.write_scan": {
+      "n": 300,
+      "p50_ms": 26.863,
+      "p95_ms": 299.533,
+      "p99_ms": 1292.466,
+      "mean_ms": 95.999
+    },
+    "memvault.search_after_n_writes": {
+      "n": 30,
+      "p50_ms": 1727.379,
+      "p95_ms": 6491.206,
+      "p99_ms": 14106.881,
+      "mean_ms": 2499.03
+    },
+    "scitt.register": {
+      "n": 300,
+      "p50_ms": 4.574,
+      "p95_ms": 58.185,
+      "p99_ms": 148.896,
+      "mean_ms": 16.419
+    },
+    "scitt.verify_receipt_offline": {
+      "n": 300,
+      "p50_ms": 0.334,
+      "p95_ms": 7.749,
+      "p99_ms": 41.662,
+      "mean_ms": 2.24
+    },
+    "scitt.consistency_proof": {
+      "n": 30,
+      "p50_ms": 14.886,
+      "p95_ms": 66.421,
+      "p99_ms": 167.992,
+      "mean_ms": 25.975
+    }
+  }
+}

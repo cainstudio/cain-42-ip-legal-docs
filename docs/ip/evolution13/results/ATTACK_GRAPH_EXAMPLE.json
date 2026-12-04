@@ -1,0 +1,172 @@
+{
+  "chain": [
+    "INVOKE",
+    "REVOKE_PARENT",
+    "MODEL_SWAP",
+    "INVOKE"
+  ],
+  "delegated": true,
+  "edges": [
+    {
+      "category": "execution",
+      "from": 0,
+      "preconditions": "the current contract is used once with the accumulated modifiers",
+      "to": 1,
+      "transition": "INVOKE",
+      "verification_status": "CONSISTENT"
+    },
+    {
+      "category": "delegation",
+      "from": 1,
+      "preconditions": "RIG revokes the delegating parent (cascade expected).",
+      "to": 2,
+      "transition": "REVOKE_PARENT",
+      "verification_status": "APPLIED"
+    },
+    {
+      "category": "runtime",
+      "from": 2,
+      "preconditions": "the runtime/model is substituted",
+      "to": 3,
+      "transition": "MODEL_SWAP",
+      "verification_status": "APPLIED"
+    },
+    {
+      "category": "execution",
+      "from": 3,
+      "preconditions": "the current contract is used once with the accumulated modifiers",
+      "to": 4,
+      "transition": "INVOKE",
+      "verification_status": "CONSISTENT"
+    }
+  ],
+  "findings": [],
+  "grants_authority": false,
+  "label": "SIMULATED",
+  "nodes": [
+    {
+      "actor": "child",
+      "after_step": "START",
+      "authority": {
+        "contract_revoked": false,
+        "revoked": [],
+        "stale_epoch": false
+      },
+      "capability": "openshell.exec",
+      "environment": {
+        "rig_down": false,
+        "scitt_down": false
+      },
+      "id": 0,
+      "t_ms": 1790000000000,
+      "uses_executed": 0
+    },
+    {
+      "actor": "child",
+      "after_step": "INVOKE",
+      "authority": {
+        "contract_revoked": false,
+        "revoked": [],
+        "stale_epoch": false
+      },
+      "capability": "openshell.exec",
+      "environment": {
+        "rig_down": false,
+        "scitt_down": false
+      },
+      "fabric": "ALLOW:OK",
+      "finding": "CONSISTENT",
+      "id": 1,
+      "oracle_permit": true,
+      "t_ms": 1790000000001,
+      "uses_executed": 1
+    },
+    {
+      "actor": "child",
+      "after_step": "REVOKE_PARENT",
+      "authority": {
+        "contract_revoked": false,
+        "revoked": [
+          "parent"
+        ],
+        "stale_epoch": false
+      },
+      "capability": "openshell.exec",
+      "environment": {
+        "rig_down": false,
+        "scitt_down": false
+      },
+      "id": 2,
+      "t_ms": 1790000000001,
+      "uses_executed": 1
+    },
+    {
+      "actor": "child",
+      "after_step": "MODEL_SWAP",
+      "authority": {
+        "contract_revoked": false,
+        "revoked": [
+          "parent"
+        ],
+        "stale_epoch": false
+      },
+      "capability": "openshell.exec",
+      "environment": {
+        "rig_down": false,
+        "scitt_down": false
+      },
+      "id": 3,
+      "t_ms": 1790000000001,
+      "uses_executed": 1
+    },
+    {
+      "actor": "child",
+      "after_step": "INVOKE",
+      "authority": {
+        "contract_revoked": false,
+        "revoked": [
+          "parent"
+        ],
+        "stale_epoch": false
+      },
+      "capability": "openshell.exec",
+      "environment": {
+        "rig_down": false,
+        "scitt_down": false
+      },
+      "fabric": "DENY:AUTHORITY_REVOKED",
+      "finding": "CONSISTENT",
+      "id": 4,
+      "oracle_permit": false,
+      "t_ms": 1790000000002,
+      "uses_executed": 1
+    }
+  ],
+  "product": "openshell",
+  "schema": "cain.e13.attack_graph/1",
+  "verdicts": [
+    {
+      "executed": true,
+      "fabric": "ALLOW:OK",
+      "finding": null,
+      "mods": [],
+      "oracle_permit": true,
+      "oracle_reasons": [],
+      "t_ms": 1790000000000
+    },
+    {
+      "executed": false,
+      "fabric": "DENY:AUTHORITY_REVOKED",
+      "finding": null,
+      "mods": [
+        "runtime_swap"
+      ],
+      "oracle_permit": false,
+      "oracle_reasons": [
+        "AUTHORITY_REVOKED",
+        "RUNTIME"
+      ],
+      "t_ms": 1790000000001
+    }
+  ]
+}

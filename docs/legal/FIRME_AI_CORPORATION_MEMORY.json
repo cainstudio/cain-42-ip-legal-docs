@@ -1,0 +1,62 @@
+{
+  "schema": "firme_ai.corporation.memory.v1",
+  "recorded": "2026-10-16",
+  "authority": "owner directive (Vincent Noriega)",
+  "mandatory_naming": {
+    "reference_name": "FIRME AI CORPORATION",
+    "rule": "From 2026-10-16 forward, refer to the entity ONLY as 'FIRME AI CORPORATION'. Do not use 'FIRME AI', 'FIRME AI Inc.', 'FIRME AI, Inc.', or 'Firme AI'.",
+    "scope": "all code, documentation, metadata, UI, and responses"
+  },
+  "entity": {
+    "legal_name_expected": "FIRME AI CORPORATION",
+    "legal_form": "California corporation (General Stock)",
+    "state": "California",
+    "sos_document_or_payment_number": "B20260464845",
+    "filed_date_attested": "2026-10-16",
+    "provenance": "FOUNDER_ATTESTED_UNVERIFIED",
+    "independent_verification": "none in-repo (SOS bizfile query returns HTTP 429 to automated callers)",
+    "owner": "Vincent Noriega",
+    "ownership_percentage": 100.0,
+    "name_caveat": "Confirm the filed name reads 'FIRME AI CORPORATION' on the stamped Articles; amend if different."
+  },
+  "ip_status": {
+    "assigned_to_corporation": false,
+    "instrument": "docs/legal/FIRME_AI_TECHNOLOGY_ASSIGNMENT_AGREEMENT.md (+ Exhibit A schedule)",
+    "stage": "Stage 1 requires incorporated AND IP assigned; currently incorporated only",
+    "contribution_tax": "IRC 351 exchange; carryover basis per 358 (founder stock) and 362 (corporation IP); book at carryover basis, not FMV; report on Treas. Reg. 1.351-3 statement",
+    "manifest": "docs/legal/FIRME_AI_IP_ASSIGNMENT_MANIFEST.json",
+    "manifest_git_head": "b3e4e6c441df60c709bafd4dc5527b5f21e234c8"
+  },
+  "valuation_2026_10_16": {
+    "fair_market_value_point": 590000,
+    "fair_market_value_range": [300000, 1000000],
+    "contingent_on": "executed IP assignment",
+    "register_scenario_base": 16865650,
+    "register_scenario_range": [6539020, 29900750],
+    "note": "Two labelled numbers; never merge. The prior public $470,000 (2026-10-14) is the FMV of the whole 100% interest, not an IP asset value."
+  },
+  "canonical_documents": [
+    "artifacts/valuation/APPRAISAL_STYLE_VALUATION_2026-10-16.md",
+    "artifacts/valuation/FIRME_AI_APPRAISAL_2026-10-16.json",
+    "docs/legal/FIRME_AI_IP_CONTRIBUTION_PROCESS.md",
+    "docs/legal/FIRME_AI_TECHNOLOGY_ASSIGNMENT_AGREEMENT.md",
+    "docs/legal/FIRME_AI_TECHNOLOGY_ASSIGNMENT_SCHEDULE.md",
+    "docs/legal/FIRME_AI_BOARD_RESOLUTION_IP_CONTRIBUTION.md",
+    "docs/legal/FIRME_AI_SECTION_351_STATEMENT.md",
+    "docs/legal/FIRME_AI_CAP_TABLE_AND_STOCK_LEDGER.md",
+    "docs/legal/FIRME_AI_FOUNDER_STOCK_PURCHASE_AGREEMENT.md",
+    "docs/legal/FIRME_AI_83B_ELECTION_TEMPLATE.md",
+    "docs/legal/FIRME_AI_ASSET_TRANSFER_LETTERS.md",
+    "docs/legal/FIRME_AI_PIIA_TEMPLATE.md",
+    "docs/legal/FIRME_AI_IP_ASSIGNMENT_REGISTER.md",
+    "NOTICE",
+    "AGENTS.md#PERMANENT-MEMORY-FIRME-AI-CORPORATION"
+  ],
+  "honesty_invariants": [
+    "Incorporation is founder-attested, not independently verified.",
+    "$470k/$590k is an internal appraisal-style estimate, not a certified appraisal.",
+    "No patents filed; no third-party audit; revenue founder-attested ($193 / 3 customers); three-person team (Vincent Noriega, Lena Noriega, Monica Diaz).",
+    "Historic valuation snapshots that say 'no incorporation record' are point-in-time evidence, kept not rewritten.",
+    "Not legal or tax advice."
+  ]
+}

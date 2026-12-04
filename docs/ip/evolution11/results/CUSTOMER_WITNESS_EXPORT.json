@@ -1,0 +1,117 @@
+{
+  "entries": [
+    {
+      "checkpoint": {
+        "header": {
+          "alg": "Ed25519",
+          "artifact_type": "witnessed_checkpoint",
+          "environment": "production",
+          "header_digest": "c35246b95929e087bd3ce08569c58abe579a7ec32e40c69c4b43c67625214ccb",
+          "key_id": "47596c3bdcd158d4",
+          "not_after_ms": 1790086460000,
+          "payload_digest": "96ebd027094c045a4c524701d0917388f510da80fad7fcfe241723db08c74d48",
+          "purpose": "checkpoint-signing",
+          "schema": "cain.signed_artifact/1",
+          "signed_at_ms": 1790000060000,
+          "tenant": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+          "version": 1
+        },
+        "payload": {
+          "alg_version": "ed25519+sha256/rfc9162",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "roots": {
+            "contract_state": "NOT_PROVIDED",
+            "evidence": "51e4d91cbc87a62e93717251d71c7a41c2605305b2a98107d108250879446cdb",
+            "governance_state": "NOT_PROVIDED",
+            "revocation_state": "NOT_PROVIDED"
+          },
+          "schema": "cain.witnessed_checkpoint/1",
+          "scitt": {
+            "log_id": "log_52a5f38f46d78f11865524b1",
+            "root_hash": "51e4d91cbc87a62e93717251d71c7a41c2605305b2a98107d108250879446cdb",
+            "tree_size": 4
+          },
+          "scitt_checkpoint_json": "{\"key_id\": \"b051cece979efcb1\", \"log_id\": \"log_52a5f38f46d78f11865524b1\", \"root_hash\": \"51e4d91cbc87a62e93717251d71c7a41c2605305b2a98107d108250879446cdb\", \"signature_b64\": \"1fmlNl77jCa0G9PTvOJnNQQ/c3wvu+L+STe9P3iHziw7tzA5mQApzakyFWMBTPGZ62UpvuSlZlMjv9Jqn4IVDA==\", \"timestamp\": 1791138289.0546117, \"tree_size\": 4}",
+          "sequence": 1,
+          "stream": "scitt",
+          "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+          "trust_domain": "cain-42/operator"
+        },
+        "signature_b64": "KWYvMyhcgmlpv4I8Gk1beeiFoJTH7z9NNqlKu+dVEbQJ8+esrar6li9gkuVxtIeZ0wDRhXHPt/nSqoHTzlRPAg=="
+      },
+      "cosignature": {
+        "checkpoint_digest": "c35246b95929e087bd3ce08569c58abe579a7ec32e40c69c4b43c67625214ccb",
+        "means": "CORROBORATION: this witness saw this checkpoint consistent with everything it saw before; not authorization, not event truth",
+        "observed_at_ms": 1790000060000,
+        "sequence": 1,
+        "sig_b64": "+D1lDcAmjFx2e+c4IXTyJ1eab3OeTweY4xhW3LeUJaS8coGY448xCwbUo7yOwQIHYlT88mTRpOC+OKN9hesWBg==",
+        "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+        "witness_id": "customer-witness-demo",
+        "witness_prev": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sequence": 1
+    },
+    {
+      "checkpoint": {
+        "header": {
+          "alg": "Ed25519",
+          "artifact_type": "witnessed_checkpoint",
+          "environment": "production",
+          "header_digest": "cfc75de9ff63668679bcfd8eb57b03b8cd73deb316c56afb54478f6c9b88fd4c",
+          "key_id": "2e95abe63bfba452",
+          "not_after_ms": 1790086520001,
+          "payload_digest": "5137c31f1c247a045f0fa6093903e7ad27397d3d7e729935716f4e576feaab1c",
+          "purpose": "checkpoint-signing",
+          "schema": "cain.signed_artifact/1",
+          "signed_at_ms": 1790000120001,
+          "tenant": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+          "version": 1
+        },
+        "payload": {
+          "alg_version": "ed25519+sha256/rfc9162",
+          "previous_digest": "c35246b95929e087bd3ce08569c58abe579a7ec32e40c69c4b43c67625214ccb",
+          "roots": {
+            "contract_state": "NOT_PROVIDED",
+            "evidence": "a6e921185280f1ea0271283d6e565425f7fe1853262b4b34231c022ec2b69538",
+            "governance_state": "NOT_PROVIDED",
+            "revocation_state": "NOT_PROVIDED"
+          },
+          "schema": "cain.witnessed_checkpoint/1",
+          "scitt": {
+            "log_id": "log_52a5f38f46d78f11865524b1",
+            "root_hash": "a6e921185280f1ea0271283d6e565425f7fe1853262b4b34231c022ec2b69538",
+            "tree_size": 7
+          },
+          "scitt_checkpoint_json": "{\"key_id\": \"b051cece979efcb1\", \"log_id\": \"log_52a5f38f46d78f11865524b1\", \"root_hash\": \"a6e921185280f1ea0271283d6e565425f7fe1853262b4b34231c022ec2b69538\", \"signature_b64\": \"x/xYj9KCxKIISgG7xQQEGEqMuFxVrSoib6kUdzCYvrbbnHEM+OqCjn3057OMm+vDHzFS3USQ1+55L3empTSZAg==\", \"timestamp\": 1791138289.111916, \"tree_size\": 7}",
+          "sequence": 2,
+          "stream": "scitt",
+          "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+          "trust_domain": "cain-42/operator"
+        },
+        "signature_b64": "36zQXhTakwd+GiXvMZdCadqrYoXGQmzLeLARY86/ZXkU/e4b5p5RyxeTtfQuIDBkdowLSoO23wT//+GhEVydCA=="
+      },
+      "cosignature": {
+        "checkpoint_digest": "cfc75de9ff63668679bcfd8eb57b03b8cd73deb316c56afb54478f6c9b88fd4c",
+        "means": "CORROBORATION: this witness saw this checkpoint consistent with everything it saw before; not authorization, not event truth",
+        "observed_at_ms": 1790000120001,
+        "sequence": 2,
+        "sig_b64": "FpyqLuLCgOZfAbnjNxd2Uvl4AGxAna8ubjoo8Z36GSpBm/41nUzTgaT4NLN2f5fjIANZ7Sm8p0BqCKMBt5psAA==",
+        "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+        "witness_id": "customer-witness-demo",
+        "witness_prev": "7288703d8ac352d41078b1b32b34a9cd9873c4315d5dd3e5f2bf9d255033ebdf"
+      },
+      "sequence": 2
+    }
+  ],
+  "refusals": [
+    {
+      "at_ms": 1790000180001,
+      "detail": "FORK: same tree size, different root",
+      "kind": "FORK"
+    }
+  ],
+  "schema": "cain.customer_witness.export/1",
+  "tenant_digest": "40f9e71e83d39b2f68c8a5fe07af1ba96954599ec48f58707a171758ca69730d",
+  "witness_id": "customer-witness-demo",
+  "witness_public_key_b64": "kTReq8AhAl1LGQ8mKLYD3fVtX6rHLV0S2Wz87+URB3Q="
+}

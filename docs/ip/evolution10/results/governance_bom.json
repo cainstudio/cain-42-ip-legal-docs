@@ -1,0 +1,170 @@
+{
+  "adapter_version": "1",
+  "code": {
+    "assurance_e7": {
+      "ast_sha256": "7a185c9e696ba5434613f46bd92f23a15687e5a87ec3ae7024a6af3b8d4d081a",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_contract_assurance.py",
+      "role": "verification",
+      "sha256": "e0263e8e2be7a48ae0b345d96f6337f49c59cdf936a7f32fcff3f1e1c51312d8",
+      "status": "PRESENT"
+    },
+    "attestation_e10": {
+      "ast_sha256": "3c57e1df5524b7a2d1aa4bcb4255d346c32d9da25141370be746e6d7920b2857",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_governance_attestation.py",
+      "role": "verification",
+      "sha256": "fbff53cfab8edfaba780a08a3fcfaac380f5c218677694ec3eec2d3cc3ad56f2",
+      "status": "PRESENT"
+    },
+    "cleanroom_verifier": {
+      "ast_sha256": "c4a13bf8612fa0b44e7eda3891f783470a62bed61eeb8076484eb18e345a2bc9",
+      "epistemic": "OBSERVED",
+      "path": "scripts/contract_verify_offline.py",
+      "role": "verification",
+      "sha256": "4893bd49ed88200b82aaf1459fc88a125b06d7e8b1c61b75d11f9c866dabd189",
+      "status": "PRESENT"
+    },
+    "contract_fabric": {
+      "ast_sha256": "a87d9b5c1f3342b51eb9c9044a2f7b09fbf174cef5e14cffe2e97cb27a64d8ec",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_governance_contract.py",
+      "role": "decision",
+      "sha256": "a05b7e05af667c714263c9e2cb7a9e88a4658bab202d32b8984150a8f29d39ee",
+      "status": "PRESENT"
+    },
+    "contract_forecast": {
+      "ast_sha256": "df1cf04be984d8651283228fcefe2a0e7e77d212586a52333152847736f6d092",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_contract_forecast.py",
+      "role": "decision",
+      "sha256": "72c709d4a89b8b2cff72ad4844dc2f883130169a535cb4d8882c56c34b0e3b12",
+      "status": "PRESENT"
+    },
+    "contract_keys": {
+      "ast_sha256": "996a8e1af9eab8e48493cb612b5b2b1866c21daea30592a545c6fcd7ee74182d",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_contract_keys.py",
+      "role": "decision",
+      "sha256": "60c122fa23197e710a736c398bdec9564e13c61e88890da65aa29167d597d27e",
+      "status": "PRESENT"
+    },
+    "contract_quorum": {
+      "ast_sha256": "fa3c8613ef5c69911016efe636da685cebbf857767c4ffc9e2da797885969be9",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_contract_quorum.py",
+      "role": "decision",
+      "sha256": "a3ceaacede98a9c94ae607d89a2400fa4581d7c321ad2afc2453b940b7cdcced",
+      "status": "PRESENT"
+    },
+    "differential_e4": {
+      "ast_sha256": "809ae07497e18adcb89528446a40188c41c0ca8f0e040009f9b23cac91e70bee",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_governance_differential.py",
+      "role": "verification",
+      "sha256": "7f6ed2d6c8123e7e16344aa74b59813bb8f82c95703edf412c4cfccc6ebd144f",
+      "status": "PRESENT"
+    },
+    "governance_compiler_e8": {
+      "ast_sha256": "5e439c5c36d14712e6ca511fe34bceaece54db62c429f7bbc641e8231c290147",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_governance_compiler.py",
+      "role": "compiler",
+      "sha256": "83a4e2e03877efbfff4e69b52e2d723d9b36357e209038096ea635fb515c7ca8",
+      "status": "PRESENT"
+    },
+    "memvault": {
+      "ast_sha256": "c43e86430be56a26c4dbdafdf91bfa6a6c1450109cdc0235b995bc81d16eb5b5",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_memvault.py",
+      "role": "execution",
+      "sha256": "132e16a78bdd0040c343381f67ec2afc1708e5e0f8e8d060bd027f86095b1817",
+      "status": "PRESENT"
+    },
+    "openshell": {
+      "ast_sha256": "22dddd263ed239b66d2769c0c17945a9ac77ef209c2cabbb084b87e1b356ed77",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_openshell_gateway.py",
+      "role": "execution",
+      "sha256": "501f2b2f869315b4c441fb935e1e19754f8638932808e38042bf0730649758e4",
+      "status": "PRESENT"
+    },
+    "rig": {
+      "ast_sha256": "9db4bc43a784eac64fb3ddc557831e5705d71c14c299d81c4b50c594f160f234",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_rig_identity.py",
+      "role": "decision",
+      "sha256": "36245e92b26514b121b8cb6d91b236a0548ee98c218ba0096a3ebdfd16631947",
+      "status": "PRESENT"
+    },
+    "scitt": {
+      "ast_sha256": "64af7ed78cacd322a36eddc8ff8a6c255f442cda311156dfacea6c33fbed9c36",
+      "epistemic": "OBSERVED",
+      "path": "platform-gateway/cain_scitt_clearinghouse.py",
+      "role": "evidence",
+      "sha256": "4a116fb9c1d42b8d7a16bccb0949924b761decc9399ee11d076ae809c1b9f1bf",
+      "status": "PRESENT"
+    }
+  },
+  "dependencies": {
+    "cryptography": "46.0.5",
+    "machine": "x86_64",
+    "python": "cpython-3.14.4",
+    "sqlite": "3.46.1",
+    "z3-solver": "5.1.0.0"
+  },
+  "engines": {
+    "memvault": "cain_memvault",
+    "openshell": "cain_openshell_gateway",
+    "scitt": "cain_scitt_clearinghouse"
+  },
+  "environment_digest": "f2132b063d033a804ddb0330c61cd52f4ef1a8418853663c2291983f7959b237",
+  "not_covered": [
+    "the agent's actual model weights or provider (only a DECLARED runtime digest exists)",
+    "OS packages, container image, kernel",
+    "network and host configuration",
+    "transitive Python dependencies other than those named in dependencies"
+  ],
+  "proof_coverage": {
+    "proven": [
+      "contract_fabric",
+      "rig"
+    ],
+    "status": "OBSERVED",
+    "unproven": [
+      "contract_forecast",
+      "contract_keys",
+      "contract_quorum",
+      "memvault",
+      "openshell"
+    ]
+  },
+  "proofs": {
+    "properties": {
+      "DECIDE_CONFORMS_TO_ORDERED_GUARD_MODEL": {
+        "status": "VALID",
+        "why": []
+      },
+      "DELEGATION_SCOPE_ATTENUATION": {
+        "status": "VALID",
+        "why": []
+      },
+      "LIFECYCLE_MODEL": {
+        "status": "VALID",
+        "why": []
+      },
+      "TEMPORAL_TRACE_PROPERTIES": {
+        "status": "VALID",
+        "why": []
+      },
+      "Z3_ENCODING_FAITHFUL": {
+        "status": "VALID",
+        "why": []
+      }
+    },
+    "status": "VALID",
+    "why": ""
+  },
+  "schema": "cain.governance.bom.v1",
+  "source": "working-tree"
+}

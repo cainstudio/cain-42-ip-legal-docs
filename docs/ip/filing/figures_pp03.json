@@ -1,0 +1,62 @@
+[
+  {"fig": "FIG. 1", "caption": "System overview",
+   "nodes": [
+     {"id": "102", "text": "Autonomous software agents (signed action requests)"},
+     {"id": "104", "text": "Enforcement boundary (MCP tool gateway, process launcher, egress proxy)"},
+     {"id": "106", "text": "Governance engine: certify context, route, execute program, floor, decision + trace",
+      "side": ["108  Governance ledger (BFT): identity, grants, leases, epoch, revocation, risk, trust + QC",
+               "110  Program registry (BFT): constitution, programs, status, active map + QC"]},
+     {"id": "112", "text": "Effect performed only on ALLOW; signed decision and proof retained"}
+   ]},
+  {"fig": "FIG. 2", "caption": "Program lifecycle in the replicated registry (each transition needs a 2f+1 QC)",
+   "nodes": [
+     {"id": "202", "text": "PROPOSE: parse; version must increase; analyzer run by every replica",
+      "side": ["204  REJECTED_UNSAFE (any DEFINITELY_UNSAFE finding)"]},
+     {"id": "206", "text": "PROPOSED"},
+     {"id": "208", "text": "APPROVED: k >= 2 distinct authorities, none the proposer, each covering the scope"},
+     {"id": "210", "text": "ACTIVE: authority covers scope; epoch in window; no scope overlap",
+      "side": ["212  REVOKED (terminal; never re-activatable)",
+               "214  ROLLED_BACK (prior SUPERSEDED version re-activated)"]},
+     {"id": "216", "text": "SUPERSEDED (a strictly higher version was activated)"}
+   ]},
+  {"fig": "FIG. 3", "caption": "Static safety analysis executed inside the replicated transition",
+   "nodes": [
+     {"id": "302", "text": "Parse and normalize program", "side": ["invalid -> never activated"]},
+     {"id": "304", "text": "Program domain == constitution domain?", "side": ["no -> FOREIGN_DOMAIN_PROGRAM"]},
+     {"id": "306", "text": "Locate first terminal; reachable prefix", "side": ["none -> IMPLICIT_FALLTHROUGH", "code after -> DEAD_CODE (potential)"]},
+     {"id": "308", "text": "Mandatory checks present before EXECUTE? lease for effectful caps?", "side": ["missing -> MISSING_<CHECK>"]},
+     {"id": "310", "text": "Each scope entry: own domain, bounded, not governance namespace, under ceiling, not forbidden", "side": ["violation -> DEFINITELY_UNSAFE"]},
+     {"id": "312", "text": "Lifetime <= constitutional maximum?", "side": ["no -> LIFETIME_EXCEEDS"]},
+     {"id": "314", "text": "Satisfiability / conflicts / vacuous checks (informational)"},
+     {"id": "316", "text": "POLICY_CHECK semantics recorded as UNPROVEN"},
+     {"id": "318", "text": "Classify (separate classes); properties; analysis digest; blockers"}
+   ]},
+  {"fig": "FIG. 4", "caption": "One replicated registry transition",
+   "nodes": [
+     {"id": "402", "text": "Signed operation (PROPOSE / APPROVE / ACTIVATE / ROLLBACK / REVOKE)"},
+     {"id": "404", "text": "Each replica: check height, parent root, lock; apply transition itself (incl. analyzer)", "side": ["rejects -> no vote"]},
+     {"id": "406", "text": "Each replica signs (cluster, epoch, height, parent root, op digest, post root)"},
+     {"id": "408", "text": "Group votes by post root; >= 2f+1 distinct signers -> quorum certificate", "side": ["fewer -> NO_QUORUM"]},
+     {"id": "410", "text": "Commit: verify QC; re-apply; compare own post root", "side": ["mismatch -> replica halts"]}
+   ]},
+  {"fig": "FIG. 5", "caption": "Deterministic decision procedure",
+   "nodes": [
+     {"id": "502", "text": "Context certified (both QCs, both roots)?", "side": ["no -> DENY"]},
+     {"id": "504", "text": "Time not before certified state", "side": ["else -> DENY"]},
+     {"id": "506", "text": "Request shape and types valid; concrete resource", "side": ["else -> DENY"]},
+     {"id": "508", "text": "Route to exactly one ACTIVE program; digest matches", "side": ["none / ambiguous -> DENY"]},
+     {"id": "510", "text": "Execute checks in order; record trace", "side": ["fail -> on_fail verdict (never ALLOW)"]},
+     {"id": "512", "text": "EXECUTE -> non-bypassable floor (identity, authority, scope, epoch, revocation, lease, ceiling)", "side": ["fail -> DENY"]},
+     {"id": "514", "text": "Any exception -> DENY"},
+     {"id": "516", "text": "Decision: verdict, trace, digests (request, program, both roots) -> replayable"}
+   ]},
+  {"fig": "FIG. 6", "caption": "Independent verification of a governance program proof",
+   "nodes": [
+     {"id": "602", "text": "Check schema and proof digest", "side": ["fail -> reject"]},
+     {"id": "604", "text": "Replica sets equal verifier's PINNED digests", "side": ["fail -> reject"]},
+     {"id": "606", "text": "Rebuild context: verify both QCs; recompute both roots", "side": ["fail -> reject"]},
+     {"id": "608", "text": "Re-execute decide(request, time)"},
+     {"id": "610", "text": "Replayed decision == entire recorded decision", "side": ["fail -> reject"]},
+     {"id": "612", "text": "Recompute governance path == recorded path -> VERIFIED"}
+   ]}
+]

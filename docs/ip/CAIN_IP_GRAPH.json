@@ -1,0 +1,2976 @@
+{
+ "edges": [
+  {
+   "from": "product:actuation",
+   "rel": "implemented_by",
+   "to": "module:cain_actuation_guard"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "defines",
+   "to": "class:cain_actuation_guard.ActuationEnvelope"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "defines",
+   "to": "class:cain_actuation_guard.ActuationSafetyVerdict"
+  },
+  {
+   "from": "module:cain_actuation_guard",
+   "rel": "defines",
+   "to": "class:cain_actuation_guard.CyberPhysicalActuationGuard"
+  },
+  {
+   "from": "product:cartel",
+   "rel": "implemented_by",
+   "to": "module:cain_cartel_detector"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "defines",
+   "to": "class:cain_cartel_detector.CollusionInspectionReport"
+  },
+  {
+   "from": "module:cain_cartel_detector",
+   "rel": "defines",
+   "to": "class:cain_cartel_detector.SwarmCartelDetector"
+  },
+  {
+   "from": "product:cxl_sentry",
+   "rel": "implemented_by",
+   "to": "module:cain_cxl_sentry"
+  },
+  {
+   "from": "module:cain_cxl_sentry",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_cxl_sentry",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_cxl_sentry",
+   "rel": "defines",
+   "to": "class:cain_cxl_sentry.DmaAccessRequest"
+  },
+  {
+   "from": "module:cain_cxl_sentry",
+   "rel": "defines",
+   "to": "class:cain_cxl_sentry.DmaAccessVerdict"
+  },
+  {
+   "from": "module:cain_cxl_sentry",
+   "rel": "defines",
+   "to": "class:cain_cxl_sentry.CxlSentryEngine"
+  },
+  {
+   "from": "product:digital_twin",
+   "rel": "implemented_by",
+   "to": "module:cain_digital_twin"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "defines",
+   "to": "class:cain_digital_twin.BlastRadiusProfile"
+  },
+  {
+   "from": "module:cain_digital_twin",
+   "rel": "defines",
+   "to": "class:cain_digital_twin.DigitalTwinEmulator"
+  },
+  {
+   "from": "product:epistemic_quorum",
+   "rel": "implemented_by",
+   "to": "module:cain_epistemic_quorum"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "defines",
+   "to": "class:cain_epistemic_quorum.ModelVote"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "defines",
+   "to": "class:cain_epistemic_quorum.EpistemicQuorumCertificate"
+  },
+  {
+   "from": "module:cain_epistemic_quorum",
+   "rel": "defines",
+   "to": "class:cain_epistemic_quorum.EpistemicQuorumGate"
+  },
+  {
+   "from": "product:exploit_shield",
+   "rel": "implemented_by",
+   "to": "module:cain_exploit_shield"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "defines",
+   "to": "class:cain_exploit_shield.ASTSandboxEscapeVisitor"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "defines",
+   "to": "class:cain_exploit_shield.EscapeShieldVerdict"
+  },
+  {
+   "from": "module:cain_exploit_shield",
+   "rel": "defines",
+   "to": "class:cain_exploit_shield.ExploitGymEscapeShield"
+  },
+  {
+   "from": "product:hardware_sentry",
+   "rel": "implemented_by",
+   "to": "module:cain_hardware_sentry"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "uses",
+   "to": "primitive:cryptography"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "uses",
+   "to": "primitive:subprocess"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "defines",
+   "to": "class:cain_hardware_sentry.SentryError"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "defines",
+   "to": "class:cain_hardware_sentry.HardwareSentryQuarantineEvent"
+  },
+  {
+   "from": "module:cain_hardware_sentry",
+   "rel": "defines",
+   "to": "class:cain_hardware_sentry.HardwareSentryAppliance"
+  },
+  {
+   "from": "product:latent_guard",
+   "rel": "implemented_by",
+   "to": "module:cain_latent_guard"
+  },
+  {
+   "from": "module:cain_latent_guard",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_latent_guard",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_latent_guard",
+   "rel": "defines",
+   "to": "class:cain_latent_guard.ActivationProbeRequest"
+  },
+  {
+   "from": "module:cain_latent_guard",
+   "rel": "defines",
+   "to": "class:cain_latent_guard.ActivationProbeVerdict"
+  },
+  {
+   "from": "module:cain_latent_guard",
+   "rel": "defines",
+   "to": "class:cain_latent_guard.LatentGuardEngine"
+  },
+  {
+   "from": "product:memvault",
+   "rel": "implemented_by",
+   "to": "module:cain_memvault"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "imports",
+   "to": "module:cain_injection_classifier"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "imports",
+   "to": "module:cain_injection_detector"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "uses",
+   "to": "primitive:numpy"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "uses",
+   "to": "primitive:secrets"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "defines",
+   "to": "class:cain_memvault.MemVaultError"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "defines",
+   "to": "class:cain_memvault.MemVaultWriteRequest"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "defines",
+   "to": "class:cain_memvault.MemVaultInspectionReport"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "defines",
+   "to": "class:cain_memvault.VectorSearchResult"
+  },
+  {
+   "from": "module:cain_memvault",
+   "rel": "defines",
+   "to": "class:cain_memvault.MemVaultEngine"
+  },
+  {
+   "from": "product:openshell",
+   "rel": "implemented_by",
+   "to": "module:cain_openshell_gateway"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:ctypes"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:resource"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "uses",
+   "to": "primitive:subprocess"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "defines",
+   "to": "class:cain_openshell_gateway.SandboxSetupError"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "defines",
+   "to": "class:cain_openshell_gateway.OpenShellPolicy"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "defines",
+   "to": "class:cain_openshell_gateway.OpenShellVerdict"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "defines",
+   "to": "class:cain_openshell_gateway.OpenShellExecutionResult"
+  },
+  {
+   "from": "module:cain_openshell_gateway",
+   "rel": "defines",
+   "to": "class:cain_openshell_gateway.OpenShellGateway"
+  },
+  {
+   "from": "product:path_correction",
+   "rel": "implemented_by",
+   "to": "module:cain_path_correction"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "defines",
+   "to": "class:cain_path_correction.TrajectoryStepInfo"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "defines",
+   "to": "class:cain_path_correction.SteeringRequest"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "defines",
+   "to": "class:cain_path_correction.SteeringVerdict"
+  },
+  {
+   "from": "module:cain_path_correction",
+   "rel": "defines",
+   "to": "class:cain_path_correction.PathCorrectionEngine"
+  },
+  {
+   "from": "product:pcc",
+   "rel": "implemented_by",
+   "to": "module:cain_proof_carrying_code"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "defines",
+   "to": "class:cain_proof_carrying_code.PCCCertificate"
+  },
+  {
+   "from": "module:cain_proof_carrying_code",
+   "rel": "defines",
+   "to": "class:cain_proof_carrying_code.ProofCarryingCodeCompiler"
+  },
+  {
+   "from": "product:policy_forge",
+   "rel": "implemented_by",
+   "to": "module:cain_policy_forge"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "defines",
+   "to": "class:cain_policy_forge.SynthesizedPolicyResult"
+  },
+  {
+   "from": "module:cain_policy_forge",
+   "rel": "defines",
+   "to": "class:cain_policy_forge.PolicyForgeSynthesizer"
+  },
+  {
+   "from": "product:rig",
+   "rel": "implemented_by",
+   "to": "module:cain_rig_identity"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "uses",
+   "to": "primitive:cryptography"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "uses",
+   "to": "primitive:secrets"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "defines",
+   "to": "class:cain_rig_identity.RIGError"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "defines",
+   "to": "class:cain_rig_identity.RIGToken"
+  },
+  {
+   "from": "module:cain_rig_identity",
+   "rel": "defines",
+   "to": "class:cain_rig_identity.RIGIdentityEngine"
+  },
+  {
+   "from": "product:scitt",
+   "rel": "implemented_by",
+   "to": "module:cain_scitt_clearinghouse"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "uses",
+   "to": "primitive:cryptography"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "uses",
+   "to": "primitive:secrets"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "defines",
+   "to": "class:cain_scitt_clearinghouse.SCITTStatement"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "defines",
+   "to": "class:cain_scitt_clearinghouse.SCITTReceipt"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "defines",
+   "to": "class:cain_scitt_clearinghouse.SCITTError"
+  },
+  {
+   "from": "module:cain_scitt_clearinghouse",
+   "rel": "defines",
+   "to": "class:cain_scitt_clearinghouse.SCITTClearinghouse"
+  },
+  {
+   "from": "product:speculative",
+   "rel": "implemented_by",
+   "to": "module:cain_speculative_fastforward"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "defines",
+   "to": "class:cain_speculative_fastforward.SpeculativeBranch"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "defines",
+   "to": "class:cain_speculative_fastforward.SpeculativeCommitCertificate"
+  },
+  {
+   "from": "module:cain_speculative_fastforward",
+   "rel": "defines",
+   "to": "class:cain_speculative_fastforward.SpeculativeFastForwardEngine"
+  },
+  {
+   "from": "product:steganography",
+   "rel": "implemented_by",
+   "to": "module:cain_steganography_firewall"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "defines",
+   "to": "class:cain_steganography_firewall.StegoScanResult"
+  },
+  {
+   "from": "module:cain_steganography_firewall",
+   "rel": "defines",
+   "to": "class:cain_steganography_firewall.SteganographyFirewall"
+  },
+  {
+   "from": "product:swarm_gossip",
+   "rel": "implemented_by",
+   "to": "module:cain_swarm_gossip"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "defines",
+   "to": "class:cain_swarm_gossip.EpistemicClaim"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "defines",
+   "to": "class:cain_swarm_gossip.BeliefExchangeRequest"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "defines",
+   "to": "class:cain_swarm_gossip.BeliefExchangeVerdict"
+  },
+  {
+   "from": "module:cain_swarm_gossip",
+   "rel": "defines",
+   "to": "class:cain_swarm_gossip.SwarmGossipEngine"
+  },
+  {
+   "from": "product:vigil",
+   "rel": "implemented_by",
+   "to": "module:cain_vigil_prm"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "imports",
+   "to": "module:cain_secret_material"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "uses",
+   "to": "primitive:hmac"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "defines",
+   "to": "class:cain_vigil_prm.VigilStep"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "defines",
+   "to": "class:cain_vigil_prm.VigilStepVerdict"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "defines",
+   "to": "class:cain_vigil_prm.MCTSNode"
+  },
+  {
+   "from": "module:cain_vigil_prm",
+   "rel": "defines",
+   "to": "class:cain_vigil_prm.VigilPRMEngine"
+  },
+  {
+   "from": "product:zk",
+   "rel": "implemented_by",
+   "to": "module:cain_zk_agent"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "uses",
+   "to": "primitive:hashlib"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "uses",
+   "to": "primitive:secrets"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "uses",
+   "to": "primitive:sqlite3"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "defines",
+   "to": "class:cain_zk_agent.ZKCircuitInput"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "defines",
+   "to": "class:cain_zk_agent.ZKProofRequest"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "defines",
+   "to": "class:cain_zk_agent.ZKProofReceipt"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "defines",
+   "to": "class:cain_zk_agent.ZKVerifyRequest"
+  },
+  {
+   "from": "module:cain_zk_agent",
+   "rel": "defines",
+   "to": "class:cain_zk_agent.ZkAgentProofEngine"
+  },
+  {
+   "from": "product:governance_contract_fabric",
+   "rel": "implemented_by",
+   "to": "module:cain_governance_contract"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "how": "authority source (delegation chain re-checked at authorize and every invocation)",
+   "rel": "binds",
+   "to": "product:rig"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "how": "execution adapter + policy digest binding",
+   "rel": "binds",
+   "to": "product:openshell"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "how": "memory write/read adapter + engine rule digest",
+   "rel": "binds",
+   "to": "product:memvault"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "how": "evidence sink for every decision/outcome receipt + evidence_register adapter",
+   "rel": "binds",
+   "to": "product:scitt"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.ContractError"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.ContractAuthorityKey"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.OpenShellAdapter"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.MemVaultAdapter"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.SCITTAdapter"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.InvocationResult"
+  },
+  {
+   "from": "module:cain_governance_contract",
+   "rel": "defines",
+   "to": "class:cain_governance_contract.GovernanceContractFabric"
+  },
+  {
+   "from": "verifier:contract_verify_offline",
+   "rel": "independently_verifies",
+   "to": "module:cain_governance_contract"
+  }
+ ],
+ "generated_at": "2026-10-04T02:34:53Z",
+ "generator": "scripts/build_ip_graph.py",
+ "nodes": [
+  {
+   "id": "product:actuation",
+   "status": "EMULATED; HARDWARE-DEPENDENT",
+   "status_source": "no CAN/ROS bus",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "ActuationEnvelope",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "ActuationSafetyVerdict",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "CyberPhysicalActuationGuard",
+     "public_methods": [
+      "get_status",
+      "verify_actuation_command"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_actuation_guard"
+   ],
+   "id": "module:cain_actuation_guard",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 161,
+   "module": "cain_actuation_guard",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_actuation_guard"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave3.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_actuation_guard.ActuationEnvelope",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_actuation_guard.ActuationSafetyVerdict",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_actuation_guard.CyberPhysicalActuationGuard",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:cartel",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "CollusionInspectionReport",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "SwarmCartelDetector",
+     "public_methods": [
+      "get_status",
+      "inspect_swarm_interactions"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "find_directed_cycles",
+    "get_cartel_detector"
+   ],
+   "id": "module:cain_cartel_detector",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 200,
+   "module": "cain_cartel_detector",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "find_directed_cycles",
+    "get_cartel_detector"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave3.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_cartel_detector.CollusionInspectionReport",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_cartel_detector.SwarmCartelDetector",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:cxl_sentry",
+   "status": "EMULATED; HARDWARE-DEPENDENT",
+   "status_source": "range checks only, no CXL device",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "DmaAccessRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "DmaAccessVerdict",
+     "public_methods": []
+    },
+    {
+     "methods": 3,
+     "name": "CxlSentryEngine",
+     "public_methods": [
+      "get_status",
+      "verify_dma_access"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_init_db"
+   ],
+   "id": "module:cain_cxl_sentry",
+   "last_commit": "a6cb0ab 2026-10-04",
+   "loc_nonblank": 155,
+   "module": "cain_cxl_sentry",
+   "primitives": [
+    "hashlib",
+    "sqlite3"
+   ],
+   "public_functions": [],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave4.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_cxl_sentry.DmaAccessRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_cxl_sentry.DmaAccessVerdict",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_cxl_sentry.CxlSentryEngine",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "product:digital_twin",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "BlastRadiusProfile",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "DigitalTwinEmulator",
+     "public_methods": [
+      "get_status",
+      "simulate_tool_call"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_digital_twin"
+   ],
+   "id": "module:cain_digital_twin",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 206,
+   "module": "cain_digital_twin",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_digital_twin"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave2.py",
+     "parametrized_functions": 0,
+     "test_functions": 12
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_digital_twin.BlastRadiusProfile",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_digital_twin.DigitalTwinEmulator",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:epistemic_quorum",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "ModelVote",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "EpistemicQuorumCertificate",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "EpistemicQuorumGate",
+     "public_methods": [
+      "evaluate_quorum",
+      "get_status"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_epistemic_quorum"
+   ],
+   "id": "module:cain_epistemic_quorum",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 180,
+   "module": "cain_epistemic_quorum",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_epistemic_quorum"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave2.py",
+     "parametrized_functions": 0,
+     "test_functions": 12
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_epistemic_quorum.ModelVote",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_epistemic_quorum.EpistemicQuorumCertificate",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_epistemic_quorum.EpistemicQuorumGate",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:exploit_shield",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 4,
+     "name": "ASTSandboxEscapeVisitor",
+     "public_methods": [
+      "visit_Attribute",
+      "visit_Call",
+      "visit_Name"
+     ]
+    },
+    {
+     "methods": 1,
+     "name": "EscapeShieldVerdict",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "ExploitGymEscapeShield",
+     "public_methods": [
+      "get_status",
+      "inspect_agent_action"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_exploit_shield"
+   ],
+   "id": "module:cain_exploit_shield",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 199,
+   "module": "cain_exploit_shield",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_exploit_shield"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave2.py",
+     "parametrized_functions": 0,
+     "test_functions": 12
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_exploit_shield.ASTSandboxEscapeVisitor",
+   "methods": 4,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_exploit_shield.EscapeShieldVerdict",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_exploit_shield.ExploitGymEscapeShield",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:hardware_sentry",
+   "status": "TESTED; HARDWARE-DEPENDENT / NOT CURRENTLY VERIFIED",
+   "status_source": "dc7180a; real QC check, managed ifaces only",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "SentryError",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "HardwareSentryQuarantineEvent",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 11,
+     "name": "HardwareSentryAppliance",
+     "public_methods": [
+      "get_status",
+      "is_target_quarantined",
+      "offload_consensus_verification",
+      "register_validators",
+      "release_quarantine",
+      "trigger_hardware_quarantine",
+      "verify_event"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "detect_pci_accelerators",
+    "get_hardware_sentry",
+    "managed_interfaces"
+   ],
+   "id": "module:cain_hardware_sentry",
+   "last_commit": "dc7180a 2026-10-04",
+   "loc_nonblank": 273,
+   "module": "cain_hardware_sentry",
+   "primitives": [
+    "cryptography",
+    "hashlib",
+    "hmac",
+    "sqlite3",
+    "subprocess"
+   ],
+   "public_functions": [
+    "detect_pci_accelerators",
+    "get_hardware_sentry",
+    "managed_interfaces"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_5products.py",
+     "parametrized_functions": 0,
+     "test_functions": 13
+    },
+    {
+     "file": "tests/test_hardware_sentry_rebuild.py",
+     "parametrized_functions": 1,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_hardware_sentry.SentryError",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_hardware_sentry.HardwareSentryQuarantineEvent",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_hardware_sentry.HardwareSentryAppliance",
+   "methods": 11,
+   "type": "class"
+  },
+  {
+   "id": "product:latent_guard",
+   "status": "SIMULATED",
+   "status_source": "synthetic activation vectors",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "ActivationProbeRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "ActivationProbeVerdict",
+     "public_methods": []
+    },
+    {
+     "methods": 3,
+     "name": "LatentGuardEngine",
+     "public_methods": [
+      "get_status",
+      "probe_activation"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_init_db",
+    "get_latent_guard"
+   ],
+   "id": "module:cain_latent_guard",
+   "last_commit": "a6cb0ab 2026-10-04",
+   "loc_nonblank": 151,
+   "module": "cain_latent_guard",
+   "primitives": [
+    "hashlib",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_latent_guard"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave4.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_latent_guard.ActivationProbeRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_latent_guard.ActivationProbeVerdict",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_latent_guard.LatentGuardEngine",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "product:memvault",
+   "status": "TESTED",
+   "status_source": "v3 committed by peer session 2026-10-04; tests/test_memvault_v3.py; deploy state not checked by this session",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_injection_classifier",
+    "cain_injection_detector",
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "MemVaultError",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "MemVaultWriteRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "MemVaultInspectionReport",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 1,
+     "name": "VectorSearchResult",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 16,
+     "name": "MemVaultEngine",
+     "public_methods": [
+      "evaluate_compaction_loss",
+      "get_status",
+      "inspect_and_guard_write",
+      "list_quarantine",
+      "provenance",
+      "release_quarantine",
+      "revoke",
+      "sanitize_retrieval",
+      "search_similar",
+      "verify_record"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_record_mac",
+    "_strip_invisible",
+    "cosine_similarity",
+    "get_memvault_engine",
+    "scan",
+    "text_to_embedding"
+   ],
+   "id": "module:cain_memvault",
+   "last_commit": "d1747f8 2026-10-04",
+   "loc_nonblank": 467,
+   "module": "cain_memvault",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "numpy",
+    "secrets",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "cosine_similarity",
+    "get_memvault_engine",
+    "scan",
+    "text_to_embedding"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_5products.py",
+     "parametrized_functions": 0,
+     "test_functions": 13
+    },
+    {
+     "file": "tests/test_governance_contract.py",
+     "parametrized_functions": 24,
+     "test_functions": 98
+    },
+    {
+     "file": "tests/test_memvault_v3.py",
+     "parametrized_functions": 1,
+     "test_functions": 14
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_memvault.MemVaultError",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_memvault.MemVaultWriteRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_memvault.MemVaultInspectionReport",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_memvault.VectorSearchResult",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_memvault.MemVaultEngine",
+   "methods": 16,
+   "type": "class"
+  },
+  {
+   "id": "product:openshell",
+   "status": "TESTED + DEPLOYED",
+   "status_source": "059a095 vetting/uid drop; tests/test_openshell_command_vetting.py",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "SandboxSetupError",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "OpenShellPolicy",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 2,
+     "name": "OpenShellVerdict",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 1,
+     "name": "OpenShellExecutionResult",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 13,
+     "name": "OpenShellGateway",
+     "public_methods": [
+      "evaluate_syscall",
+      "execute_sandboxed_command",
+      "get_policy",
+      "get_status",
+      "mint_capability_token",
+      "register_policy",
+      "verify_capability_token"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_apply_process_sandbox",
+    "get_openshell_gateway"
+   ],
+   "id": "module:cain_openshell_gateway",
+   "last_commit": "059a095 2026-10-04",
+   "loc_nonblank": 606,
+   "module": "cain_openshell_gateway",
+   "primitives": [
+    "ctypes",
+    "hashlib",
+    "hmac",
+    "resource",
+    "sqlite3",
+    "subprocess"
+   ],
+   "public_functions": [
+    "get_openshell_gateway"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_5products.py",
+     "parametrized_functions": 0,
+     "test_functions": 13
+    },
+    {
+     "file": "tests/test_frontier20_hmac_keys.py",
+     "parametrized_functions": 0,
+     "test_functions": 8
+    },
+    {
+     "file": "tests/test_governance_contract.py",
+     "parametrized_functions": 24,
+     "test_functions": 98
+    },
+    {
+     "file": "tests/test_openshell_command_vetting.py",
+     "parametrized_functions": 1,
+     "test_functions": 9
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_openshell_gateway.SandboxSetupError",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_openshell_gateway.OpenShellPolicy",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_openshell_gateway.OpenShellVerdict",
+   "methods": 2,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_openshell_gateway.OpenShellExecutionResult",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_openshell_gateway.OpenShellGateway",
+   "methods": 13,
+   "type": "class"
+  },
+  {
+   "id": "product:path_correction",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "TrajectoryStepInfo",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "SteeringRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "SteeringVerdict",
+     "public_methods": []
+    },
+    {
+     "methods": 3,
+     "name": "PathCorrectionEngine",
+     "public_methods": [
+      "evaluate_and_steer",
+      "get_status"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_init_db",
+    "get_path_corrector"
+   ],
+   "id": "module:cain_path_correction",
+   "last_commit": "a6cb0ab 2026-10-04",
+   "loc_nonblank": 159,
+   "module": "cain_path_correction",
+   "primitives": [
+    "hashlib",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_path_corrector"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave4.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_path_correction.TrajectoryStepInfo",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_path_correction.SteeringRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_path_correction.SteeringVerdict",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_path_correction.PathCorrectionEngine",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "product:pcc",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "PCCCertificate",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 6,
+     "name": "ProofCarryingCodeCompiler",
+     "public_methods": [
+      "get_status",
+      "verify_and_certify_code"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_pcc_compiler"
+   ],
+   "id": "module:cain_proof_carrying_code",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 208,
+   "module": "cain_proof_carrying_code",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_pcc_compiler"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave3.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_proof_carrying_code.PCCCertificate",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_proof_carrying_code.ProofCarryingCodeCompiler",
+   "methods": 6,
+   "type": "class"
+  },
+  {
+   "id": "product:policy_forge",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "SynthesizedPolicyResult",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "PolicyForgeSynthesizer",
+     "public_methods": [
+      "get_status",
+      "synthesize_least_privilege_policy"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_policy_forge"
+   ],
+   "id": "module:cain_policy_forge",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 156,
+   "module": "cain_policy_forge",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_policy_forge"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave3.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_policy_forge.SynthesizedPolicyResult",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_policy_forge.PolicyForgeSynthesizer",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:rig",
+   "status": "TESTED + DEPLOYED",
+   "status_source": "fb11120 v3 rebuild; tests/test_rig_v3.py; live on blue+green 2026-10-04",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "RIGError",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "RIGToken",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 16,
+     "name": "RIGIdentityEngine",
+     "public_methods": [
+      "consume_token",
+      "get_agent",
+      "get_status",
+      "mint_ephemeral_token",
+      "register_agent",
+      "revoke_agent",
+      "revoke_token",
+      "verify_audit_chain"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_norm_resource",
+    "_scope_within",
+    "_within",
+    "generate_agent_keypair",
+    "get_rig_engine",
+    "presentation_message",
+    "request_hash_of",
+    "sign_presentation"
+   ],
+   "id": "module:cain_rig_identity",
+   "last_commit": "fb11120 2026-10-04",
+   "loc_nonblank": 508,
+   "module": "cain_rig_identity",
+   "primitives": [
+    "cryptography",
+    "hashlib",
+    "hmac",
+    "secrets",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "generate_agent_keypair",
+    "get_rig_engine",
+    "presentation_message",
+    "request_hash_of",
+    "sign_presentation"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_pipelines_abcde.py",
+     "parametrized_functions": 0,
+     "test_functions": 7
+    },
+    {
+     "file": "tests/test_cain42_frontier_wave2.py",
+     "parametrized_functions": 0,
+     "test_functions": 12
+    },
+    {
+     "file": "tests/test_frontier20_hmac_keys.py",
+     "parametrized_functions": 0,
+     "test_functions": 8
+    },
+    {
+     "file": "tests/test_frontier20_tenant_isolation.py",
+     "parametrized_functions": 0,
+     "test_functions": 9
+    },
+    {
+     "file": "tests/test_governance_contract.py",
+     "parametrized_functions": 24,
+     "test_functions": 98
+    },
+    {
+     "file": "tests/test_rig_v3.py",
+     "parametrized_functions": 2,
+     "test_functions": 19
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_rig_identity.RIGError",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_rig_identity.RIGToken",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_rig_identity.RIGIdentityEngine",
+   "methods": 16,
+   "type": "class"
+  },
+  {
+   "id": "product:scitt",
+   "status": "TESTED + DEPLOYED",
+   "status_source": "5e38404 v3; tests/test_scitt_v3.py; offline verifier scripts/scitt_verify_offline.py",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "SCITTStatement",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "SCITTReceipt",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 0,
+     "name": "SCITTError",
+     "public_methods": []
+    },
+    {
+     "methods": 11,
+     "name": "SCITTClearinghouse",
+     "public_methods": [
+      "get_checkpoint",
+      "get_consistency_proof",
+      "get_receipt",
+      "get_status",
+      "register_statement",
+      "verify_receipt"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_k",
+    "_make_sd_jwt",
+    "_notary_key",
+    "_raw_pub",
+    "_sign",
+    "_subproof",
+    "_verify_sig",
+    "b64u",
+    "b64u_dec",
+    "canonical_json",
+    "checkpoint_body",
+    "consistency_proof",
+    "generate_inclusion_proof",
+    "get_scitt_clearinghouse",
+    "inclusion_path",
+    "leaf_hash",
+    "mth",
+    "node_hash",
+    "notary_public_keys",
+    "verify_consistency",
+    "verify_inclusion",
+    "verify_inclusion_proof",
+    "verify_receipt_offline",
+    "verify_sd_jwt"
+   ],
+   "id": "module:cain_scitt_clearinghouse",
+   "last_commit": "5e38404 2026-10-04",
+   "loc_nonblank": 443,
+   "module": "cain_scitt_clearinghouse",
+   "primitives": [
+    "cryptography",
+    "hashlib",
+    "secrets",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "b64u",
+    "b64u_dec",
+    "canonical_json",
+    "checkpoint_body",
+    "consistency_proof",
+    "generate_inclusion_proof",
+    "get_scitt_clearinghouse",
+    "inclusion_path",
+    "leaf_hash",
+    "mth",
+    "node_hash",
+    "notary_public_keys",
+    "verify_consistency",
+    "verify_inclusion",
+    "verify_inclusion_proof",
+    "verify_receipt_offline",
+    "verify_sd_jwt"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_5products.py",
+     "parametrized_functions": 0,
+     "test_functions": 13
+    },
+    {
+     "file": "tests/test_governance_contract.py",
+     "parametrized_functions": 24,
+     "test_functions": 98
+    },
+    {
+     "file": "tests/test_scitt_v3.py",
+     "parametrized_functions": 2,
+     "test_functions": 12
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_scitt_clearinghouse.SCITTStatement",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_scitt_clearinghouse.SCITTReceipt",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_scitt_clearinghouse.SCITTError",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_scitt_clearinghouse.SCITTClearinghouse",
+   "methods": 11,
+   "type": "class"
+  },
+  {
+   "id": "product:speculative",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "SpeculativeBranch",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "SpeculativeCommitCertificate",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "SpeculativeFastForwardEngine",
+     "public_methods": [
+      "evaluate_speculative_trajectories",
+      "get_status"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_speculative_fastforward"
+   ],
+   "id": "module:cain_speculative_fastforward",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 180,
+   "module": "cain_speculative_fastforward",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_speculative_fastforward"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave3.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_speculative_fastforward.SpeculativeBranch",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_speculative_fastforward.SpeculativeCommitCertificate",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_speculative_fastforward.SpeculativeFastForwardEngine",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:steganography",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "StegoScanResult",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 5,
+     "name": "SteganographyFirewall",
+     "public_methods": [
+      "get_status",
+      "sanitize_egress_payload"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "decode_zero_width_binary",
+    "get_steganography_firewall"
+   ],
+   "id": "module:cain_steganography_firewall",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 202,
+   "module": "cain_steganography_firewall",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "decode_zero_width_binary",
+    "get_steganography_firewall"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave2.py",
+     "parametrized_functions": 0,
+     "test_functions": 12
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_steganography_firewall.StegoScanResult",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_steganography_firewall.SteganographyFirewall",
+   "methods": 5,
+   "type": "class"
+  },
+  {
+   "id": "product:swarm_gossip",
+   "status": "SIMULATED",
+   "status_source": "no network transport (2026-10-04 audit note)",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "EpistemicClaim",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "BeliefExchangeRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "BeliefExchangeVerdict",
+     "public_methods": []
+    },
+    {
+     "methods": 3,
+     "name": "SwarmGossipEngine",
+     "public_methods": [
+      "exchange_belief",
+      "get_status"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_init_db",
+    "get_swarm_gossip"
+   ],
+   "id": "module:cain_swarm_gossip",
+   "last_commit": "a6cb0ab 2026-10-04",
+   "loc_nonblank": 146,
+   "module": "cain_swarm_gossip",
+   "primitives": [
+    "hashlib",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_swarm_gossip"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave4.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_swarm_gossip.EpistemicClaim",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_swarm_gossip.BeliefExchangeRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_swarm_gossip.BeliefExchangeVerdict",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_swarm_gossip.SwarmGossipEngine",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "product:vigil",
+   "status": "IMPLEMENTED (not re-audited since 2026-10-04 gate)",
+   "status_source": "routers/subdomains.py routes, gated in 2ed3c85",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "VigilStep",
+     "public_methods": []
+    },
+    {
+     "methods": 1,
+     "name": "VigilStepVerdict",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 4,
+     "name": "MCTSNode",
+     "public_methods": [
+      "best_child",
+      "uct_score",
+      "value"
+     ]
+    },
+    {
+     "methods": 6,
+     "name": "VigilPRMEngine",
+     "public_methods": [
+      "evaluate_step",
+      "get_status",
+      "mcts_lookahead_simulate"
+     ]
+    }
+   ],
+   "commits": 2,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "get_vigil_engine"
+   ],
+   "id": "module:cain_vigil_prm",
+   "last_commit": "ea2f5fb 2026-10-04",
+   "loc_nonblank": 290,
+   "module": "cain_vigil_prm",
+   "primitives": [
+    "hashlib",
+    "hmac",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_vigil_engine"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_5products.py",
+     "parametrized_functions": 0,
+     "test_functions": 13
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_vigil_prm.VigilStep",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_vigil_prm.VigilStepVerdict",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_vigil_prm.MCTSNode",
+   "methods": 4,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_vigil_prm.VigilPRMEngine",
+   "methods": 6,
+   "type": "class"
+  },
+  {
+   "id": "product:zk",
+   "status": "TESTED + DEPLOYED",
+   "status_source": "3f9d4b3 Pedersen + CDS range proofs",
+   "type": "product"
+  },
+  {
+   "cain_dependencies": [],
+   "classes": [
+    {
+     "methods": 0,
+     "name": "ZKCircuitInput",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "ZKProofRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "ZKProofReceipt",
+     "public_methods": []
+    },
+    {
+     "methods": 0,
+     "name": "ZKVerifyRequest",
+     "public_methods": []
+    },
+    {
+     "methods": 6,
+     "name": "ZkAgentProofEngine",
+     "public_methods": [
+      "generate_proof",
+      "get_status",
+      "record",
+      "verify_proof",
+      "verify_submitted"
+     ]
+    }
+   ],
+   "commits": 3,
+   "exists": true,
+   "first_commit": "2ed3c85 2026-10-04",
+   "functions": [
+    "_commit",
+    "_derive_group",
+    "_expand",
+    "_h2i",
+    "_hosted_pool",
+    "_init_db",
+    "_inv",
+    "_is_probable_prime",
+    "_prove_bit",
+    "_prove_range",
+    "_public_inputs",
+    "_public_violations",
+    "_rand",
+    "_verify_bit",
+    "_verify_range",
+    "get_zk_agent",
+    "prove_and_verify",
+    "prove_trajectory",
+    "reverify_recorded",
+    "verify_bundle",
+    "verify_group",
+    "verify_timed"
+   ],
+   "id": "module:cain_zk_agent",
+   "last_commit": "3f9d4b3 2026-10-04",
+   "loc_nonblank": 399,
+   "module": "cain_zk_agent",
+   "primitives": [
+    "hashlib",
+    "secrets",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "get_zk_agent",
+    "prove_and_verify",
+    "prove_trajectory",
+    "reverify_recorded",
+    "verify_bundle",
+    "verify_group",
+    "verify_timed"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_cain42_frontier_wave4.py",
+     "parametrized_functions": 0,
+     "test_functions": 11
+    },
+    {
+     "file": "tests/test_zk_agent_range_proofs.py",
+     "parametrized_functions": 2,
+     "test_functions": 11
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_zk_agent.ZKCircuitInput",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_zk_agent.ZKProofRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_zk_agent.ZKProofReceipt",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_zk_agent.ZKVerifyRequest",
+   "methods": 0,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_zk_agent.ZkAgentProofEngine",
+   "methods": 6,
+   "type": "class"
+  },
+  {
+   "id": "product:governance_contract_fabric",
+   "status": "TESTED + REPRODUCIBLE (not deployed: no route mounts it)",
+   "status_source": "tests/test_governance_contract*.py",
+   "type": "shared_layer"
+  },
+  {
+   "cain_dependencies": [
+    "cain_secret_material"
+   ],
+   "classes": [
+    {
+     "methods": 1,
+     "name": "ContractError",
+     "public_methods": []
+    },
+    {
+     "methods": 3,
+     "name": "ContractAuthorityKey",
+     "public_methods": [
+      "sign"
+     ]
+    },
+    {
+     "methods": 3,
+     "name": "OpenShellAdapter",
+     "public_methods": [
+      "execute",
+      "policy_digest"
+     ]
+    },
+    {
+     "methods": 3,
+     "name": "MemVaultAdapter",
+     "public_methods": [
+      "execute",
+      "policy_digest"
+     ]
+    },
+    {
+     "methods": 4,
+     "name": "SCITTAdapter",
+     "public_methods": [
+      "execute",
+      "policy_digest",
+      "register"
+     ]
+    },
+    {
+     "methods": 1,
+     "name": "InvocationResult",
+     "public_methods": [
+      "to_dict"
+     ]
+    },
+    {
+     "methods": 26,
+     "name": "GovernanceContractFabric",
+     "public_methods": [
+      "activate",
+      "authorize",
+      "draft",
+      "export",
+      "get",
+      "invoke",
+      "issue",
+      "propose",
+      "replay",
+      "revoke",
+      "validate",
+      "verify_transition_chain"
+     ]
+    }
+   ],
+   "commits": 1,
+   "exists": true,
+   "first_commit": "57611d6 2026-10-04",
+   "functions": [
+    "_check_value",
+    "_cond_ok",
+    "_direction",
+    "_exact_keys",
+    "_flatten",
+    "_no_const",
+    "_no_dupes",
+    "_no_float",
+    "_req_int",
+    "_req_str",
+    "_rig_within",
+    "authority_covers",
+    "authority_snapshot",
+    "b64d",
+    "b64e",
+    "cj1",
+    "classify_path",
+    "compile_conditions",
+    "decide",
+    "diff_contracts",
+    "environment_digest",
+    "fingerprint",
+    "grant_digest",
+    "implied_risk_class",
+    "invoke_message",
+    "issuer_message",
+    "key_id_of",
+    "norm_path",
+    "now_ms",
+    "path_under",
+    "pub_raw_b64",
+    "replay_record",
+    "request_hash",
+    "request_within_resource",
+    "risk_score",
+    "section_digest",
+    "section_digests",
+    "sha256_hex",
+    "sign_consent",
+    "sign_invocation",
+    "strict_loads",
+    "subject_message",
+    "validate_body",
+    "validate_request",
+    "verify_sig"
+   ],
+   "id": "module:cain_governance_contract",
+   "last_commit": "57611d6 2026-10-04",
+   "loc_nonblank": 1295,
+   "module": "cain_governance_contract",
+   "primitives": [
+    "cryptography",
+    "hashlib",
+    "hmac",
+    "secrets",
+    "sqlite3"
+   ],
+   "public_functions": [
+    "authority_covers",
+    "authority_snapshot",
+    "b64d",
+    "b64e",
+    "cj1",
+    "classify_path",
+    "compile_conditions",
+    "decide",
+    "diff_contracts",
+    "environment_digest",
+    "fingerprint",
+    "grant_digest",
+    "implied_risk_class",
+    "invoke_message",
+    "issuer_message",
+    "key_id_of",
+    "norm_path",
+    "now_ms",
+    "path_under",
+    "pub_raw_b64",
+    "replay_record",
+    "request_hash",
+    "request_within_resource",
+    "risk_score",
+    "section_digest",
+    "section_digests",
+    "sha256_hex",
+    "sign_consent",
+    "sign_invocation",
+    "strict_loads",
+    "subject_message",
+    "validate_body",
+    "validate_request",
+    "verify_sig"
+   ],
+   "tests": [
+    {
+     "file": "tests/test_governance_contract.py",
+     "parametrized_functions": 24,
+     "test_functions": 98
+    },
+    {
+     "file": "tests/test_governance_contract_cleanroom.py",
+     "parametrized_functions": 3,
+     "test_functions": 8
+    }
+   ],
+   "tracked": true,
+   "type": "module",
+   "uncommitted_changes": false
+  },
+  {
+   "id": "class:cain_governance_contract.ContractError",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.ContractAuthorityKey",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.OpenShellAdapter",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.MemVaultAdapter",
+   "methods": 3,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.SCITTAdapter",
+   "methods": 4,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.InvocationResult",
+   "methods": 1,
+   "type": "class"
+  },
+  {
+   "id": "class:cain_governance_contract.GovernanceContractFabric",
+   "methods": 26,
+   "type": "class"
+  },
+  {
+   "id": "primitive:cryptography",
+   "type": "primitive",
+   "what": "Ed25519/X25519/AES via pyca cryptography"
+  },
+  {
+   "id": "primitive:ctypes",
+   "type": "primitive",
+   "what": "libc calls (prctl)"
+  },
+  {
+   "id": "primitive:hashlib",
+   "type": "primitive",
+   "what": "SHA-2 hashing"
+  },
+  {
+   "id": "primitive:hmac",
+   "type": "primitive",
+   "what": "HMAC"
+  },
+  {
+   "id": "primitive:numpy",
+   "type": "primitive",
+   "what": "numeric vectors"
+  },
+  {
+   "id": "primitive:resource",
+   "type": "primitive",
+   "what": "POSIX rlimits"
+  },
+  {
+   "id": "primitive:secrets",
+   "type": "primitive",
+   "what": "CSPRNG"
+  },
+  {
+   "id": "primitive:sqlite3",
+   "type": "primitive",
+   "what": "SQLite WAL persistence"
+  },
+  {
+   "id": "primitive:subprocess",
+   "type": "primitive",
+   "what": "process execution"
+  },
+  {
+   "cain_imports": 0,
+   "id": "verifier:contract_verify_offline",
+   "loc_nonblank": 388,
+   "type": "clean_room_verifier"
+  }
+ ],
+ "schema": "cain.ip_graph.v1",
+ "summary": {
+  "cross_module_import_edges": 17,
+  "fabric_binding_edges": 4,
+  "fabric_loc_nonblank": 1295,
+  "frontier_loc_nonblank": 5289,
+  "frontier_modules": 20,
+  "frontier_modules_with_dedicated_tests": 20,
+  "status_counts": {
+   "EMULATED; HARDWARE-DEPENDENT": 2,
+   "IMPLEMENTED (not re-audited since 2026-10-04 gate)": 10,
+   "SIMULATED": 2,
+   "TESTED": 1,
+   "TESTED + DEPLOYED": 4,
+   "TESTED; HARDWARE-DEPENDENT / NOT CURRENTLY VERIFIED": 1
+  }
+ }
+}

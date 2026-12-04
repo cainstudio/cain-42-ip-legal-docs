@@ -1,0 +1,371 @@
+{
+  "digest": "f8a286882362308f6d814eb56262cc2d0c2bf2c58afd601d028d30b5fc03d48d",
+  "edges": [
+    {
+      "from": "E11-F1",
+      "rel": "AFFECTS",
+      "to": "sub:SCITT clearinghouse, auditor pack"
+    },
+    {
+      "from": "E11-F1",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_external_trust.py::test_pack_substitution_across_tenants_is_detected"
+    },
+    {
+      "from": "E11-F2",
+      "rel": "AFFECTS",
+      "to": "sub:SDK `cainstudio/contracts.py` (Evolution 2 client, shipped in 0.6.0)"
+    },
+    {
+      "from": "E11-F2",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_sdk_contracts.py::test_sdk_refuses_a_self_consistent_wider_server_contract"
+    },
+    {
+      "from": "E11-F3",
+      "rel": "AFFECTS",
+      "to": "sub:E11"
+    },
+    {
+      "from": "E11-F4",
+      "rel": "AFFECTS",
+      "to": "sub:E11"
+    },
+    {
+      "from": "E11-F5",
+      "rel": "AFFECTS",
+      "to": "sub:E11"
+    },
+    {
+      "from": "E12-F1",
+      "rel": "AFFECTS",
+      "to": "sub:E9 package runtime + routers/subdomains.py"
+    },
+    {
+      "from": "E12-F1",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_governance_assurance.py::test_direct_routes_are_bypassable_and_say_why"
+    },
+    {
+      "from": "E12-F2",
+      "rel": "AFFECTS",
+      "to": "sub:E12 IAM-subset adapter (design time; never shipped wrong)"
+    },
+    {
+      "from": "E12-F2",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_governance_assurance.py::test_a_buggy_translator_that_widens_is_caught_by_the_differential"
+    },
+    {
+      "from": "E12-F3",
+      "rel": "AFFECTS",
+      "to": "sub:E8 cain_governance_compiler.concrete (owner: session -2b)"
+    },
+    {
+      "from": "E12-F3",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_governance_assurance.py::test_build_refuses_a_package_the_fabric_could_never_issue"
+    },
+    {
+      "from": "E12-F4",
+      "rel": "AFFECTS",
+      "to": "sub:cain_governance_assurance._dg, cain_governance_conformance.run_vectors"
+    },
+    {
+      "from": "E12-F4",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_governance_assurance_cleanroom.py::test_cleanroom_canonical_forms_match_the_runtime"
+    },
+    {
+      "from": "E12-F5",
+      "rel": "AFFECTS",
+      "to": "sub:IAMSubsetAdapter._resource"
+    },
+    {
+      "from": "E12-F5",
+      "rel": "VERIFIED_BY",
+      "to": "test:tests/test_governance_assurance.py::test_iam_wildcard_is_partial_and_only_known_actions"
+    },
+    {
+      "from": "fix:E11-F1",
+      "rel": "MITIGATES",
+      "to": "E11-F1"
+    },
+    {
+      "from": "fix:E11-F2",
+      "rel": "MITIGATES",
+      "to": "E11-F2"
+    },
+    {
+      "from": "fix:E11-F3",
+      "rel": "MITIGATES",
+      "to": "E11-F3"
+    },
+    {
+      "from": "fix:E11-F4",
+      "rel": "MITIGATES",
+      "to": "E11-F4"
+    },
+    {
+      "from": "fix:E11-F5",
+      "rel": "MITIGATES",
+      "to": "E11-F5"
+    },
+    {
+      "from": "fix:E12-F1",
+      "rel": "MITIGATES",
+      "to": "E12-F1"
+    },
+    {
+      "from": "fix:E12-F2",
+      "rel": "MITIGATES",
+      "to": "E12-F2"
+    },
+    {
+      "from": "fix:E12-F3",
+      "rel": "MITIGATES",
+      "to": "E12-F3"
+    },
+    {
+      "from": "fix:E12-F4",
+      "rel": "MITIGATES",
+      "to": "E12-F4"
+    },
+    {
+      "from": "fix:E12-F5",
+      "rel": "MITIGATES",
+      "to": "E12-F5"
+    },
+    {
+      "from": "test:tests/test_external_trust.py::test_pack_substitution_across_tenants_is_detected",
+      "rel": "DETECTS",
+      "to": "E11-F1"
+    },
+    {
+      "from": "test:tests/test_governance_assurance.py::test_a_buggy_translator_that_widens_is_caught_by_the_differential",
+      "rel": "DETECTS",
+      "to": "E12-F2"
+    },
+    {
+      "from": "test:tests/test_governance_assurance.py::test_build_refuses_a_package_the_fabric_could_never_issue",
+      "rel": "DETECTS",
+      "to": "E12-F3"
+    },
+    {
+      "from": "test:tests/test_governance_assurance.py::test_direct_routes_are_bypassable_and_say_why",
+      "rel": "DETECTS",
+      "to": "E12-F1"
+    },
+    {
+      "from": "test:tests/test_governance_assurance.py::test_iam_wildcard_is_partial_and_only_known_actions",
+      "rel": "DETECTS",
+      "to": "E12-F5"
+    },
+    {
+      "from": "test:tests/test_governance_assurance_cleanroom.py::test_cleanroom_canonical_forms_match_the_runtime",
+      "rel": "DETECTS",
+      "to": "E12-F4"
+    },
+    {
+      "from": "test:tests/test_sdk_contracts.py::test_sdk_refuses_a_self_consistent_wider_server_contract",
+      "rel": "DETECTS",
+      "to": "E11-F2"
+    }
+  ],
+  "grants_authority": false,
+  "ingested": {
+    "E11": 5,
+    "E12": 5,
+    "E13_counterexamples": 0
+  },
+  "nodes": [
+    {
+      "id": "E11-F1",
+      "root_cause": "The log was designed per deployment; tenancy was added around it, not into the signed data.",
+      "source": "E11_FAILURE_KNOWLEDGE.md",
+      "title": "SCITT evidence is not bound to a tenant",
+      "type": "failure"
+    },
+    {
+      "id": "E11-F2",
+      "root_cause": "The tamper test only covered a server that did not recompute the fingerprint.",
+      "source": "E11_FAILURE_KNOWLEDGE.md",
+      "title": "SDK 0.6.0 consented to terms it did not request",
+      "type": "failure"
+    },
+    {
+      "id": "E11-F3",
+      "root_cause": "The test patched an implementation detail, not the seam the server uses.",
+      "source": "E11_FAILURE_KNOWLEDGE.md",
+      "title": "fault-injection tests silently stopped injecting",
+      "type": "failure"
+    },
+    {
+      "id": "E11-F4",
+      "root_cause": "",
+      "source": "E11_FAILURE_KNOWLEDGE.md",
+      "title": "a witness forgot a revocation when it refused the checkpoint that carried it (own defect, fixed before commit)",
+      "type": "failure"
+    },
+    {
+      "id": "E11-F5",
+      "root_cause": "",
+      "source": "E11_FAILURE_KNOWLEDGE.md",
+      "title": "a witness export could be truncated at the front (own defect, fixed before commit)",
+      "type": "failure"
+    },
+    {
+      "id": "E12-F1",
+      "root_cause": "the boundary mode was enforced inside the policy-digest channel of the contract fabric; routes that predate the fabric never pass through it",
+      "source": "E12_FAILURE_KNOWLEDGE.json",
+      "title": "E9 PROTECTED/HIGH_ASSURANCE boundary modes were only consulted on the contract path; the direct product routes (/fabric/openshell/execute-sandboxed, /fabric/openshell/mint-token, /fabric/memvault/inspect-write, /fabric/memvault/search, /fabric/scitt/register-statement) executed with no package, cont",
+      "type": "failure"
+    },
+    {
+      "id": "E12-F2",
+      "root_cause": "subtree semantics differ between the two languages",
+      "source": "E12_FAILURE_KNOWLEDGE.json",
+      "title": "semantic hazard: IAM resource 'P/*' excludes P itself while the fabric resource 'P' includes P and everything under it; IAM 'P' alone is exactly one path. A translator mapping either to fabric 'P' widens authority",
+      "type": "failure"
+    },
+    {
+      "id": "E12-F3",
+      "root_cause": "the compiler checks the numeric risk ceiling but not the fabric's per-class rules (high: pin or conditions; critical: pin, single use, <= 300 s)",
+      "source": "E12_FAILURE_KNOWLEDGE.json",
+      "title": "the E8 compiler accepts an exec policy with no conditions and no pin (risk class high); the fabric's validate_body refuses such contracts at issue (RISK_LIMIT). A package can verify, publish and activate yet never issue",
+      "type": "failure"
+    },
+    {
+      "id": "E12-F4",
+      "root_cause": "two canonical profiles in the codebase (cj1 for contracts, canon-a for artifacts); picked the wrong one",
+      "source": "E12_FAILURE_KNOWLEDGE.json",
+      "title": "own build defect, fixed before commit: E12 artifact digests first used the contract canonical form (cj1), which rejects upper-case keys ('MCPGate', 'HTTP/REST') and the float timings in vector results; coverage_map and run() raised NON_CANONICAL",
+      "type": "failure"
+    },
+    {
+      "id": "E12-F5",
+      "root_cause": "per-action resource filtering was missing",
+      "source": "E12_FAILURE_KNOWLEDGE.json",
+      "title": "own build defect, fixed before commit: an IAM statement with Action '*' and resources of several services was refused entirely (each action demanded that every resource be of its own service)",
+      "type": "failure"
+    },
+    {
+      "id": "fix:E11-F1",
+      "text": "**Witnessed checkpoints** (`cain_external_trust.CheckpointPublisher`) sign the tenant digest, stream, sequence and previous digest around the exact SCITT tree head. The E11 auditor reports `VERIFIED_TENANT_BINDING` only when the pack's tree head is in a witnessed chain for that tenant. The SCITT for",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E11-F2",
+      "text": "`_terms_differ()` compares action, resource, max_uses, ttl, conditions, pinned request, evidence, purpose and annotations before consenting. **Fixed in the repository; NOT released.** The 0.6.0 wheel on `/simple` still has the gap; 0.6.1 needs a release decision.",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E11-F3",
+      "text": "`_forge_consistency()` patches both the old function and the method actually used.",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E11-F4",
+      "text": "Manifest updates commit on their own, before the checkpoint is judged.",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E11-F5",
+      "text": "Cosignatures are hash-chained (`witness_prev`). An export must start at the witness's first cosignature, and entry labels must match the signed sequence.",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E12-F1",
+      "text": "fae8d13 (session -2b, recorded as E9-F7): direct routes refuse with 403 BOUNDARY_PROTECTED at PROTECTED/HIGH_ASSURANCE; an unreadable mode store fails closed",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E12-F2",
+      "text": "only the pair {P, P/*} is accepted; P or P/* alone is UNSUPPORTED (refused, no package)",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E12-F3",
+      "text": "E12 build has an ISSUABLE stage mirroring the fabric rules, so such a package is never VERIFIED; the compiler fix was reported to -2b",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E12-F4",
+      "text": "E12 artifacts use canon-a (E10's); timings are integer ms; the ABI document now names both profiles",
+      "type": "remediation"
+    },
+    {
+      "id": "fix:E12-F5",
+      "text": "each action considers only resources of its own service; non-cain resources are still refused",
+      "type": "remediation"
+    },
+    {
+      "id": "sub:E11",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:E12 IAM-subset adapter (design time; never shipped wrong)",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:E8 cain_governance_compiler.concrete (owner: session -2b)",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:E9 package runtime + routers/subdomains.py",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:IAMSubsetAdapter._resource",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:SCITT clearinghouse, auditor pack",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:SDK `cainstudio/contracts.py` (Evolution 2 client, shipped in 0.6.0)",
+      "type": "subsystem"
+    },
+    {
+      "id": "sub:cain_governance_assurance._dg, cain_governance_conformance.run_vectors",
+      "type": "subsystem"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_external_trust.py::test_pack_substitution_across_tenants_is_detected",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_governance_assurance.py::test_a_buggy_translator_that_widens_is_caught_by_the_differential",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_governance_assurance.py::test_build_refuses_a_package_the_fabric_could_never_issue",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_governance_assurance.py::test_direct_routes_are_bypassable_and_say_why",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_governance_assurance.py::test_iam_wildcard_is_partial_and_only_known_actions",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_governance_assurance_cleanroom.py::test_cleanroom_canonical_forms_match_the_runtime",
+      "type": "test"
+    },
+    {
+      "exists": true,
+      "id": "test:tests/test_sdk_contracts.py::test_sdk_refuses_a_self_consistent_wider_server_contract",
+      "type": "test"
+    }
+  ],
+  "schema": "cain.e13.knowledge_graph/1"
+}

@@ -1,0 +1,28 @@
+{
+  "matrix": "CAIN_HARDWARE_REALITY_MATRIX",
+  "evolution": "E16",
+  "probed_at": "2026-10-04",
+  "host": "gateway VPS (4 vCPU Intel Xeon Cascadelake, virtual machine; virtio NIC/disk; QEMU PCIe root ports)",
+  "probe": "lspci -nn; /sys/bus/pci/devices vendor/device/class; /sys/kernel/iommu_groups; /sys/bus/cxl; systemd-detect-virt; command -v bpftool unshare bwrap",
+  "findings": {
+    "nvidia_bluefield_or_any_dpu": "ABSENT (no Mellanox/NVIDIA 0x15b3/0x10de PCI device)",
+    "amd_pensando": "ABSENT (no 0x1dd8 device)",
+    "smartnic": "ABSENT (only virtio-net 0x1af4:0x1041)",
+    "gpu": "ABSENT (only QEMU stdvga 0x1234:0x1111)",
+    "iommu_groups": 0,
+    "sr_iov": "ABSENT",
+    "cxl_bus": "ABSENT (/sys/bus/cxl does not exist)",
+    "bpffs": "present (/sys/fs/bpf), bpftool installed -- no CAIN eBPF program is loaded by the four products",
+    "namespaces_tooling": "unshare and bwrap installed -- OpenShell does NOT use them yet (rlimits + uid drop + no_new_privs only)",
+    "seccomp_in_openshell": "NOT USED"
+  },
+  "labels": {
+    "OpenShell": "KERNEL-ENFORCED (partial): POSIX rlimits, setuid/setgid drop to nobody, PR_SET_NO_NEW_PRIVS, process-group kill. NO namespaces, NO seccomp, NO cgroup limits, NO filesystem isolation (children share the host /tmp).",
+    "Hardware Sentry": "SOFTWARE REFERENCE IMPLEMENTATION (no hardware present)",
+    "CXL-Sentry": "SOFTWARE EMULATION (range checks; no CXL/PCIe hardware present)",
+    "RIG": "SOFTWARE (keys in agent processes; no HSM/TPM binding)",
+    "SCITT": "SOFTWARE (notary key file 0600 on the gateway host; no HSM)",
+    "MemVault": "SOFTWARE"
+  },
+  "rule": "SOFTWARE EMULATION IS NOT HARDWARE ENFORCEMENT."
+}

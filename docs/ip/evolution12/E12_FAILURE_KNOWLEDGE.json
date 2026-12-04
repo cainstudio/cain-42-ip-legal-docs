@@ -1,0 +1,67 @@
+{
+  "schema": "cain.failure.corpus/1",
+  "evolution": "E12",
+  "date": "2026-10-04",
+  "entries": [
+    {
+      "id": "E12-F1",
+      "failure": "E9 PROTECTED/HIGH_ASSURANCE boundary modes were only consulted on the contract path; the direct product routes (/fabric/openshell/execute-sandboxed, /fabric/openshell/mint-token, /fabric/memvault/inspect-write, /fabric/memvault/search, /fabric/scitt/register-statement) executed with no package, contract or E8 commit at a boundary marked PROTECTED",
+      "root_cause": "the boundary mode was enforced inside the policy-digest channel of the contract fabric; routes that predate the fabric never pass through it",
+      "affected_subsystem": "E9 package runtime + routers/subdomains.py",
+      "exploitability": "latent: E9 was not deployed (route 404 at baseline); once deployed, any tenant API key could bypass a PROTECTED boundary",
+      "detection": "E12 coverage map: classifying every write route by which chain stages it passes through",
+      "remediation": "fae8d13 (session -2b, recorded as E9-F7): direct routes refuse with 403 BOUNDARY_PROTECTED at PROTECTED/HIGH_ASSURANCE; an unreadable mode store fails closed",
+      "regression_test": "session -2b's E9-F7 tests; tests/test_governance_assurance.py::test_direct_routes_are_bypassable_and_say_why (coverage records the mode dependence)",
+      "reproduction_cost": "requires reading every route handler against the boundary semantics; not visible from the E9 module alone",
+      "recurrence_risk": "high: any new direct route repeats it; the coverage map marks unknown write routes UNKNOWN so it surfaces"
+    },
+    {
+      "id": "E12-F2",
+      "failure": "semantic hazard: IAM resource 'P/*' excludes P itself while the fabric resource 'P' includes P and everything under it; IAM 'P' alone is exactly one path. A translator mapping either to fabric 'P' widens authority",
+      "root_cause": "subtree semantics differ between the two languages",
+      "affected_subsystem": "E12 IAM-subset adapter (design time; never shipped wrong)",
+      "exploitability": "would have granted exec in the root directory (or the whole subtree) that the source policy did not grant",
+      "detection": "differential preservation check: fabric_admits(compiled) must imply iam_admits(source) on a boundary corpus that includes P, P/x, P2, P/../etc",
+      "remediation": "only the pair {P, P/*} is accepted; P or P/* alone is UNSUPPORTED (refused, no package)",
+      "regression_test": "tests/test_governance_assurance.py::test_a_buggy_translator_that_widens_is_caught_by_the_differential, ::test_iam_unsupported_constructs_are_refused_never_approximated[resource_alone|glob_alone]",
+      "reproduction_cost": "low once known; it is the kind of boundary a translator author misses",
+      "recurrence_risk": "medium for any new adapter; the differential check catches it generically"
+    },
+    {
+      "id": "E12-F3",
+      "failure": "the E8 compiler accepts an exec policy with no conditions and no pin (risk class high); the fabric's validate_body refuses such contracts at issue (RISK_LIMIT). A package can verify, publish and activate yet never issue",
+      "root_cause": "the compiler checks the numeric risk ceiling but not the fabric's per-class rules (high: pin or conditions; critical: pin, single use, <= 300 s)",
+      "affected_subsystem": "E8 cain_governance_compiler.concrete (owner: session -2b)",
+      "exploitability": "none (fails closed); availability and operator-confusion defect",
+      "detection": "E12 conformance/binding test issuing a compiled unconditioned IAM translation",
+      "remediation": "E12 build has an ISSUABLE stage mirroring the fabric rules, so such a package is never VERIFIED; the compiler fix was reported to -2b",
+      "regression_test": "tests/test_governance_assurance.py::test_build_refuses_a_package_the_fabric_could_never_issue",
+      "reproduction_cost": "low",
+      "recurrence_risk": "medium: two independent validators of the same rule set drift"
+    },
+    {
+      "id": "E12-F4",
+      "failure": "own build defect, fixed before commit: E12 artifact digests first used the contract canonical form (cj1), which rejects upper-case keys ('MCPGate', 'HTTP/REST') and the float timings in vector results; coverage_map and run() raised NON_CANONICAL",
+      "root_cause": "two canonical profiles in the codebase (cj1 for contracts, canon-a for artifacts); picked the wrong one",
+      "affected_subsystem": "cain_governance_assurance._dg, cain_governance_conformance.run_vectors",
+      "exploitability": "none (crash, fail closed)",
+      "detection": "first end-to-end run",
+      "remediation": "E12 artifacts use canon-a (E10's); timings are integer ms; the ABI document now names both profiles",
+      "regression_test": "tests/test_governance_assurance_cleanroom.py::test_cleanroom_canonical_forms_match_the_runtime",
+      "reproduction_cost": "low",
+      "recurrence_risk": "medium"
+    },
+    {
+      "id": "E12-F5",
+      "failure": "own build defect, fixed before commit: an IAM statement with Action '*' and resources of several services was refused entirely (each action demanded that every resource be of its own service)",
+      "root_cause": "per-action resource filtering was missing",
+      "affected_subsystem": "IAMSubsetAdapter._resource",
+      "exploitability": "none (over-refusal)",
+      "detection": "manual sanity run of the wildcard example",
+      "remediation": "each action considers only resources of its own service; non-cain resources are still refused",
+      "regression_test": "tests/test_governance_assurance.py::test_iam_wildcard_is_partial_and_only_known_actions",
+      "reproduction_cost": "low",
+      "recurrence_risk": "low"
+    }
+  ]
+}

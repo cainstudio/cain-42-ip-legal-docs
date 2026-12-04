@@ -1,0 +1,49 @@
+{
+ "adversarial_lab": {
+  "cases": 100000,
+  "categories": 36,
+  "reproduce": "python3 -c \"from cain.argus.lab import run_argus_lab; print(run_argus_lab(cases=100000))\"",
+  "violations": 0
+ },
+ "generated_at": 1791440495.1356983,
+ "ip": {
+  "base": 3206100,
+  "range": [
+   1330000,
+   5923000
+  ]
+ },
+ "limitations": [
+  "same-project tests, not third-party assurance",
+  "physical systems are SIMULATED; no hardware",
+  "hosted stages bind the decision path, not a customer's downstream system",
+  "no customers/patents/revenue; internal analytical estimate; not an appraisal"
+ ],
+ "live_path": {
+  "argus_stages": [
+   "assurance_lease",
+   "behavioral_envelope",
+   "continuous_reauthorization",
+   "assurance_certificate",
+   "memory_authority",
+   "independent_verification",
+   "evolution_authority",
+   "world_model_assurance",
+   "physical_assurance"
+  ],
+  "ledger_chain_valid": true,
+  "pipeline_passed": true,
+  "pipeline_probes_verified": 67
+ },
+ "mutations": {
+  "killed": 66,
+  "total": 66
+ },
+ "properties": {
+  "argus_suite": "A-P01..A-P20 (P86-P105)",
+  "passed": 117,
+  "total": 117
+ },
+ "schema": "CAIN42/PROJECT-ARGUS-EVIDENCE/v1",
+ "scope": "Prompt 14 continuous autonomous assurance: authority is a lease, not a permission"
+}

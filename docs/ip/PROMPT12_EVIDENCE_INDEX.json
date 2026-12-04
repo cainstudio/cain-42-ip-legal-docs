@@ -1,0 +1,46 @@
+{
+ "entries": [
+  {
+   "artifact": "artifacts/continuum/HOSTED_PIPELINE_DEPLOY_EVIDENCE.json",
+   "claim": "Prompt 12 stages run in the hosted MCP path (restriction-only)",
+   "evidence_class": "LIVE",
+   "test": "scripts/cain42_continuum/hosted_pipeline_deploy_verify.py"
+  },
+  {
+   "artifact": "artifacts/continuum/HOSTED_HARNESS_DEPLOY_EVIDENCE.json",
+   "claim": "Formal properties P56-P82 hold (part of 82/82)",
+   "evidence_class": "LIVE",
+   "test": "cain/dynasty/properties4.py"
+  },
+  {
+   "artifact": "artifacts/continuum/HOSTED_HARNESS_CACHE.json",
+   "claim": "48/48 governance mutations killed (incl. 14 DYNASTY)",
+   "evidence_class": "TESTED",
+   "test": "cain/runtime/mutation.py"
+  },
+  {
+   "artifact": "artifacts/continuum/PROMPT12_DEPLOY_EVIDENCE.json",
+   "claim": "100,000 population-attack cases: 0 false allows, 0 violations",
+   "evidence_class": "TESTED",
+   "reproduce": "python3 -c \"from cain.dynasty.lab import run_population_lab; print(run_population_lab(100000))\"",
+   "test": "cain/dynasty/lab.py"
+  },
+  {
+   "artifact": "tests/test_dynasty.py",
+   "claim": "Unit + integration tests for the dynasty substrate",
+   "evidence_class": "TESTED",
+   "test": "python3 -m pytest tests/test_dynasty.py -q"
+  },
+  {
+   "artifact": "artifacts/valuation/CAIN_PROMPT12_IP_VALUE_RECALC.json",
+   "claim": "IP base recalculation (maximum deployed scenario)",
+   "evidence_class": "MODELED",
+   "test": "scripts/ip/recalculate_ip_value_v12.py"
+  }
+ ],
+ "generated_at": 1791437754.538059,
+ "limitations": [
+  "same-project tests, not third-party assurance; internal analytical estimate only"
+ ],
+ "schema": "CAIN42/PROMPT12-EVIDENCE-INDEX/v1"
+}
